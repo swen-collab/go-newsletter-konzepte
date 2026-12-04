@@ -10,6 +10,9 @@ btn_vault_en.png
 btn_vault_fr.png
 check.png
 check_s.png
+dot_redgrape.png
+dot_sourapple.png
+dot_starfruit.png
 p_ed.jpg
 p_vd.jpg
 tier_10.png
@@ -29,6 +32,3 @@ title_choice_de.png
 title_choice_en.png
 title_choice_fr.png
 tp_stars_45.png
-x_redgrape.jpg
-x_sourapple.jpg
-x_starfruit.jpg
