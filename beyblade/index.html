@@ -26,7 +26,7 @@ textarea{width:100%;min-height:110px;background:var(--card);color:var(--txt);bor
 <div class="viewer"><div>
 <div class="ctrl" role="group" aria-label="Sprache"><button data-l="de" aria-pressed="true">Deutsch</button><button data-l="en" aria-pressed="false">English</button><button data-l="fr" aria-pressed="false">Français</button></div>
 <div class="ctrl" role="group" aria-label="Ansicht"><button id="ph" aria-pressed="true">Handy</button><button id="dk" aria-pressed="false">Desktop</button><button id="vo" aria-pressed="false">Vorher (alte NL 1)</button></div>
-<div class="frame" id="fr"><iframe id="if" src="mails/de.html?v=12041545" title="Newsletter-Vorschau"></iframe></div></div>
+<div class="frame" id="fr"><iframe id="if" src="mails/de.html?v=12041547" title="Newsletter-Vorschau"></iframe></div></div>
 <div class="side"><h3 style="margin:0 0 8px;font-size:19px">Freigabe oder Änderungswunsch</h3>
 <p class="mut">Antwort bitte als Text in unseren gemeinsamen Slack-Kanal. Die Knöpfe unten erzeugen den Text zum Kopieren.</p>
 <textarea id="fb" placeholder="Was soll anders sein? (optional)"></textarea>
@@ -43,7 +43,7 @@ textarea{width:100%;min-height:110px;background:var(--card);color:var(--txt);bor
 <script>
 const fr=document.getElementById('fr'),ifr=document.getElementById('if');let lang='de',mode='ph';
 function show(){fr.classList.toggle('desk',mode!=='ph');fr.classList.toggle('vorher',mode==='vo');
- if(mode==='vo'){fr.innerHTML='<img src="vorher.jpg" alt="Alte NL 1 aus Klaviyo">'}else{if(!document.getElementById('if')){fr.innerHTML='<iframe id="if" title="Newsletter-Vorschau"></iframe>'}document.getElementById('if').src='mails/'+lang+'.html?v=12041545'}
+ if(mode==='vo'){fr.innerHTML='<img src="vorher.jpg" alt="Alte NL 1 aus Klaviyo">'}else{if(!document.getElementById('if')){fr.innerHTML='<iframe id="if" title="Newsletter-Vorschau"></iframe>'}document.getElementById('if').src='mails/'+lang+'.html?v=12041547'}
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));['ph','dk','vo'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed',id===mode))}
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;if(mode==='vo')mode='ph';show()});
 ['ph','dk','vo'].forEach(id=>document.getElementById(id).onclick=()=>{mode=id;show()});
