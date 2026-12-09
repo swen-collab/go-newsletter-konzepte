@@ -50,8 +50,8 @@ th{font-weight:900;color:var(--mute)}
 <h2>So sieht die Mail aus</h2>
 <div class="tabs" role="group" aria-label="Sprache">
 <button aria-pressed="true" data-l="de">Deutsch</button><button aria-pressed="false" data-l="en">Englisch</button><button aria-pressed="false" data-l="fr">Französisch</button></div>
-<div class="phone"><img id="mail" src="mail_de.png" alt="Handy-Ansicht der Voting-Mail auf Deutsch" width="390"></div>
-<p><b>Echte Mail im Browser öffnen:</b> <a href="mails/de.html">Deutsch</a> · <a href="mails/en.html">Englisch</a> · <a href="mails/fr.html">Französisch</a></p>
+<div class="phone"><img id="mail" src="mail_de.png?v=1796834143" alt="Handy-Ansicht der Voting-Mail auf Deutsch" width="390"></div>
+<p><b>Echte Mail im Browser öffnen:</b> <a href="mails/de.html?v=1796834143">Deutsch</a> · <a href="mails/en.html?v=1796834143">Englisch</a> · <a href="mails/fr.html?v=1796834143">Französisch</a></p>
 <p class="small">Handy-Ansicht 390&nbsp;px, mit Beispielname „Max“. Ohne Vornamen steht „Hey du,“ (wie von Greta eingestellt).</p>
 </section>
 <section>
@@ -86,5 +86,5 @@ th{font-weight:900;color:var(--mute)}
 </div>
 <script>{
 const img=document.getElementById('mail'),alt={de:'Deutsch',en:'Englisch',fr:'Französisch'};
-for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);img.src='mail_'+b.dataset.l+'.png';img.alt='Handy-Ansicht der Voting-Mail auf '+alt[b.dataset.l];});
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);img.src='mail_'+b.dataset.l+'.png?v=1796834143';img.alt='Handy-Ansicht der Voting-Mail auf '+alt[b.dataset.l];});
 }</script></body></html>
