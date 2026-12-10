@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Energy Milkshake: Inventur-Fund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kurzer Freigabezettel für Kai, Tamai, Greta. Ergebnis zuerst.
+   IDEA: die Mail wie auf dem Handy, daneben was übernommen, was ergänzt und was offen ist
+   COLOUR and TYPE: Farben aus dem Briefing-Mockup (Lila #9D8CFF, Orange #E8874A, Dunkel #0F0F12); Montserrat
+   LAYOUT: Kopf mit 3 Kennzahlen, links Mail, rechts Zettel; unter 900px gestapelt */
+:root{color-scheme:dark;--bg:#0F0F12;--card:#1C1B24;--ink:#f4f4f4;--mute:#BDBDC6;--acc:#E8874A;--vio:#9D8CFF;--line:#2E2B3F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h2{font-size:22px;font-weight:900;margin:0 0 14px}
+.lead{color:var(--mute);max-width:72ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--card);border-radius:14px;padding:16px 18px;border-top:4px solid var(--vio)}
+.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--vio);line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:700 15px Montserrat,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111}
+.tabs button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.phone{border-radius:28px;border:10px solid #000;overflow:hidden;max-height:78vh;overflow-y:auto;background:var(--bg)}
+.phone img{display:block;width:100%;height:auto}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:16px;border:1px solid var(--line)}
+.card.q{border-color:var(--acc)}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:900}
+ul,ol{margin:0;padding-left:20px} li{margin:6px 0}
+.ok{color:#9be37a;font-weight:700} .todo{color:var(--acc);font-weight:700}
+a{color:var(--vio)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:900;color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.phone{max-height:none}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+</style></head><body>
+<div class="band">
+<h1>Energy Milkshake: Inventur-Fund</h1>
+<p class="lead">Die Mail nach eurem Briefing vom 10.12. Texte, Betreffe und Vorschautexte sind <b>wortgleich aus dem Mockup</b>, das Layout auch. Dazu Englisch und Französisch. Unten stehen drei Fragen, die nur ihr beantworten könnt.</p>
+<div class="kpis">
+<div class="kpi"><b>Do 18:00</b><span>Versand Do 10.12.2026 um 18:00 Uhr (Greta hat die Uhrzeit aus dem Briefing korrigiert). A/B-Test 50/50 wie im Briefing.</span></div>
+<div class="kpi"><b>131 Tubs</b><span>Bestand im Shop am 10.12.: Erdbeere 61, Vanille 39, Schoko 31. Preis im Shop steht schon auf 16,90&nbsp;€ statt 26,90&nbsp;€.</span></div>
+<div class="kpi"><b>3 Sprachen</b><span>Deutsch aus dem Briefing, dazu Englisch und Französisch. Links führen jeweils in den Shop der Sprache.</span></div>
+</div></div>
+<div class="band grid">
+<section aria-label="Mail-Vorschau">
+<h2>So sieht die Mail aus</h2>
+<div class="tabs" role="group" aria-label="Sprache">
+<button aria-pressed="true" data-l="de">Deutsch</button><button aria-pressed="false" data-l="en">Englisch</button><button aria-pressed="false" data-l="fr">Französisch</button></div>
+<div class="phone"><img id="mail" src="mail_de.png?v=1796904843" alt="Handy-Ansicht der Milkshake-Mail auf Deutsch" width="390"></div>
+<p><b>Echte Mail im Browser öffnen:</b> <a href="mails/de.html?v=1796904843">Deutsch</a> · <a href="mails/en.html?v=1796904843">Englisch</a> · <a href="mails/fr.html?v=1796904843">Französisch</a></p>
+<p class="small">Handy-Ansicht 390&nbsp;px mit Beispielname „Max“. Ohne Vornamen steht „Hey du,“.</p>
+</section>
+<section>
+<div class="card q"><h3>Bitte kurz entscheiden</h3><ol>
+<li><b>Zielgruppe:</b> In Klaviyo gibt es noch kein Segment „hat Energy Milkshake bestellt“. Legt ihr es an, oder sollen wir? Unser Vorschlag: „Placed Order“ mindestens einmal seit Beginn, Produktname enthält „Energy Milkshake“. Sollen Käufer vom alten <b>Vitamin Milkshake</b> auch rein?</li>
+<li><b>„Nur 100 Tubs“:</b> Im Shop liegen 131 Tubs. Text und Betreff B so lassen, oder auf die echte Zahl gehen?</li>
+<li><b>Preis:</b> Das Produkt ist im Shop „nicht gelistet“, also über den Link für alle kaufbar, nicht nur für Milkshake-Käufer. Passt das? Und seit wann steht der Preis auf 16,90&nbsp;€? Ein „statt 26,90&nbsp;€“ ist nur erlaubt, wenn 26,90&nbsp;€ der niedrigste Preis der letzten 30 Tage war.</li></ol></div>
+<div class="card"><h3>Was wir ergänzt haben</h3><ul>
+<li>Knopf „Her mit dem Milkshake!“ führt zur Milkshake-Seite. „Jetzt sichern“ öffnet die Seite gleich mit der richtigen Sorte.</li>
+<li>Die vier Softdrink-Kacheln führen zur jeweiligen Sorte, „Bundle bauen“ zum Treasure Vault.</li>
+<li>Trustpilot mit aktueller Zahl: 4,7 von 5, <b>2.085</b> Bewertungen, „Stand 10.12.2026“ (im Mockup stand 2.082 und TT.MM.JJJJ).</li>
+<li>Überschriften und Knöpfe als Grafik, damit Lila und Orange auch im Dunkelmodus von Gmail stimmen. Dazu der übliche Dunkelmodus-Schutz für alle Kästen.</li>
+<li>Produktbilder aus dem Shop, freigestellt und verkleinert. Die Mail wiegt 25&nbsp;KB (Gmail kürzt erst ab 102&nbsp;KB).</li></ul></div>
+<div class="card"><h3>Was schon geprüft ist</h3><ul>
+<li><span class="ok">✓</span> Alle Shop-Links öffnen sich in Deutsch, Englisch und Französisch (Milkshake je Sorte, 4 Softdrinks, Treasure Vault).</li>
+<li><span class="ok">✓</span> Shop-Seite zeigt 16,90&nbsp;€ statt 26,90&nbsp;€, „Spare 37&nbsp;%“, MHD 04.03.2027 und 0,85&nbsp;€ pro Portion. Passt zur Mail.</li>
+<li><span class="ok">✓</span> Vorschautext steckt fest in der Mail, je Variante A und B. Er erscheint also genau wie im Briefing.</li>
+<li><span class="ok">✓</span> Abmelden, Einstellungen, Webansicht, Adresse und Koffein-Hinweis wie im Mockup.</li></ul></div>
+<div class="card"><h3>Gesehen, aber nicht in der Mail</h3><ul>
+<li>Auf der Milkshake-Seite steht „Im Treasure Vault bis zu 40&nbsp;% sparen“, in der Mail (wie im Briefing) „bis zu 30&nbsp;%“. Eins davon sollte angepasst werden.</li>
+<li>Die Produktbeschreibung im englischen und französischen Shop ist noch auf Deutsch.</li></ul></div>
+<div class="card"><h3>Nach eurem Go</h3><ul>
+<li><span class="todo">→</span> Grafiken in die Klaviyo-Bibliothek, Kampagne mit A/B-Test anlegen, Englisch und Französisch als Übersetzung.</li>
+<li><span class="todo">→</span> Zielgruppe nach eurer Antwort zu Frage 1, Versand Do 10.12. 18:00.</li>
+<li><span class="todo">→</span> Testmail, Kontrolle in Gmail hell und dunkel, dann einplanen.</li></ul></div>
+</section></div>
+<div class="band">
+<h2>Betreff und Vorschautext (A/B 50/50)</h2>
+<div class="scroll"><table><thead><tr><th>Sprache</th><th>Betreff</th><th>Vorschautext</th></tr></thead><tbody><tr><td>Deutsch (Briefing)</td><td><b>A</b> {{ person.first_name|default:&#x27;Hey&#x27; }}, wir haben Milkshakes gefunden 👀<br><b>B</b> Nur 100 Tubs: Milkshake für 16,90 € 🥤</td><td><b>A</b> Ganz hinten im Lager standen noch ca. 100 Tubs. Für dich 16,90 € statt 26,90 €.<br><b>B</b> Inventur-Fund nur für Milkshake-Fans. 10 € günstiger, solange noch was da ist.</td></tr><tr><td>Englisch</td><td><b>A</b> {{ person.first_name|default:&#x27;Hey&#x27; }}, we found milkshakes 👀<br><b>B</b> Only 100 tubs: milkshake for €16.90 🥤</td><td><b>A</b> Tucked away at the back of the warehouse: about 100 tubs. €16.90 instead of €26.90, just for you.<br><b>B</b> A stocktake find just for milkshake fans. €10 off while there’s still some left.</td></tr><tr><td>Französisch</td><td><b>A</b> {{ person.first_name|default:&#x27;Salut&#x27; }}, on a trouvé des milkshakes 👀<br><b>B</b> 100 pots seulement : milkshake à 16,90 € 🥤</td><td><b>A</b> Tout au fond de l’entrepôt, il restait environ 100 pots. Pour toi : 16,90 € au lieu de 26,90 €.<br><b>B</b> Trouvaille d’inventaire réservée aux fans de milkshake. 10 € de moins, tant qu’il en reste.</td></tr></tbody></table></div>
+<p class="small" style="margin-top:24px">Stand 10.12.2026 · Gamers Only · in Klaviyo ist noch nichts angelegt.</p>
+</div>
+<script>{
+const img=document.getElementById('mail'),alt={de:'Deutsch',en:'Englisch',fr:'Französisch'};
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('.tabs button'))x.setAttribute('aria-pressed',x===b);img.src='mail_'+b.dataset.l+'.png?v=1796904843';img.alt='Handy-Ansicht der Milkshake-Mail auf '+alt[b.dataset.l];});
+}</script></body></html>
