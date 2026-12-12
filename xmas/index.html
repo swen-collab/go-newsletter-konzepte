@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XMAS-Mails: Thermoshaker und PS5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kurzer Freigabezettel für Kai, Tamai, Greta. Ergebnis zuerst.
+   IDEA: die Mail wie auf dem Handy, daneben was übernommen, was ergänzt und was offen ist
+   COLOUR and TYPE: XMAS-Farben aus Gretas Mustern (Grün #006A5E, Rot #580A0A), Blau #5CCBF0, Orange #F3843C; Montserrat
+   LAYOUT: Kopf mit 3 Kennzahlen, links Mail, rechts Zettel; unter 900px gestapelt */
+:root{color-scheme:dark;--bg:#0E1211;--card:#1A201E;--ink:#f4f4f4;--mute:#BDC4C1;--acc:#F3843C;--vio:#5CCBF0;--line:#2C3532}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:900;margin:0 0 10px;text-wrap:balance}
+h2{font-size:22px;font-weight:900;margin:0 0 14px}
+.lead{color:var(--mute);max-width:72ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--card);border-radius:14px;padding:16px 18px;border-top:4px solid var(--vio)}
+.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--vio);line-height:1.1}
+.kpi span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)} .grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{font:700 15px Montserrat,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#111}
+.tabs button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.phone{max-width:410px;border-radius:28px;border:10px solid #000;overflow:hidden;max-height:78vh;overflow-y:auto;background:var(--bg)}
+.phone img{display:block;width:100%;height:auto}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:16px;border:1px solid var(--line)}
+.card.q{border-color:var(--acc)}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:900}
+ul,ol{margin:0;padding-left:20px} li{margin:6px 0}
+.ok{color:#9be37a;font-weight:700} .todo{color:var(--acc);font-weight:700}
+a{color:var(--vio)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:900;color:var(--mute)}
+.small{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)} .grid{grid-template-columns:minmax(0,1fr)}.phone{max-height:none}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+</style></head><body>
+<div class="band">
+<h1>XMAS-Mails: Thermoshaker und PS5</h1>
+<p class="lead">Die beiden Mails aus der XMAS-Kampagne im neuen Design. Texte, Betreffe und Vorschautexte sind <b>wortgleich von Greta</b>, Zielgruppe und Termin bleiben wie in Klaviyo. Die Thermoshaker-Mail hat den <b>Treasure Vault als letzten Abschnitt</b>. Dazu Englisch und Französisch.</p>
+</div>
+<div class="band two">
+<section aria-label="One Piece Thermoshaker"><h2>One Piece Thermoshaker</h2><p class="small" style="margin:-8px 0 12px">So 13.12. · 11:00</p>
+<div class="tabs" role="group" aria-label="Sprache" data-m="thermo"><button aria-pressed="true" data-l="de">Deutsch</button><button aria-pressed="false" data-l="en">Englisch</button><button aria-pressed="false" data-l="fr">Französisch</button></div>
+<div class="phone"><img id="img_thermo" src="thermo_de.png?v=1796997801" alt="Handy-Ansicht der Mail One Piece Thermoshaker auf Deutsch" width="390"></div>
+<p class="small">Handy-Ansicht 390&nbsp;px mit Beispielname „Max“.</p><p><b>Echte Mail im Browser:</b> <a href="mails/thermo_de.html?v=1796997801">Deutsch</a> · <a href="mails/thermo_en.html?v=1796997801">Englisch</a> · <a href="mails/thermo_fr.html?v=1796997801">Französisch</a></p></section><section aria-label="Advents-Verlosung PS5"><h2>Advents-Verlosung PS5</h2><p class="small" style="margin:-8px 0 12px">So 20.12. · 11:00</p>
+<div class="tabs" role="group" aria-label="Sprache" data-m="ps5"><button aria-pressed="true" data-l="de">Deutsch</button><button aria-pressed="false" data-l="en">Englisch</button><button aria-pressed="false" data-l="fr">Französisch</button></div>
+<div class="phone"><img id="img_ps5" src="ps5_de.png?v=1796997801" alt="Handy-Ansicht der Mail Advents-Verlosung PS5 auf Deutsch" width="390"></div>
+<p class="small">Handy-Ansicht 390&nbsp;px mit Beispielname „Max“.</p><p><b>Echte Mail im Browser:</b> <a href="mails/ps5_de.html?v=1796997801">Deutsch</a> · <a href="mails/ps5_en.html?v=1796997801">Englisch</a> · <a href="mails/ps5_fr.html?v=1796997801">Französisch</a></p></section></div>
+<div class="band">
+<h2>Betreff und Vorschautext</h2>
+<div class="scroll"><table><thead><tr><th>Sprache</th><th>Betreff</th><th>Vorschautext</th></tr></thead><tbody><tr><td>One Piece Thermoshaker<br><span class='small'>Deutsch (Greta)</span></td><td>Ahoi, ONE PIECE Fans! 🏴‍☠️</td><td>Euer neuer Thermoshaker mit Ruffy &amp; der Crew ist an Bord.</td></tr><tr><td>One Piece Thermoshaker<br><span class='small'>Englisch</span></td><td>Ahoy, ONE PIECE fans! 🏴‍☠️</td><td>Your new thermo shaker with Luffy &amp; the crew is on board.</td></tr><tr><td>One Piece Thermoshaker<br><span class='small'>Französisch</span></td><td>Ahoy, fans de ONE PIECE ! 🏴‍☠️</td><td>Votre nouveau shaker isotherme avec Luffy et l’équipage est à bord.</td></tr><tr><td>Advents-Verlosung PS5<br><span class='small'>Deutsch (Greta)</span></td><td>PlayStation5 zu Weihnachten? 🎄</td><td>Bestelle ab 70 € und du bist automatisch im Lostopf.</td></tr><tr><td>Advents-Verlosung PS5<br><span class='small'>Englisch</span></td><td>A PlayStation 5 for Christmas? 🎄</td><td>Order €70 or more and you’re automatically in the draw.</td></tr><tr><td>Advents-Verlosung PS5<br><span class='small'>Französisch</span></td><td>Une PlayStation 5 pour Noël ? 🎄</td><td>Commande dès 70 € et tu participes automatiquement au tirage.</td></tr></tbody></table></div>
+<p class="small" style="margin-top:24px">Stand 11.12.2026 · Gamers Only</p>
+</div>
+<script>{
+const alt={de:'Deutsch',en:'Englisch',fr:'Französisch'};
+for(const g of document.querySelectorAll('.tabs')){const m=g.dataset.m,img=document.getElementById('img_'+m);
+for(const b of g.querySelectorAll('button'))b.addEventListener('click',()=>{for(const x of g.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);img.src=m+'_'+b.dataset.l+'.png?v=1796997801';img.alt='Handy-Ansicht der Mail '+m+' auf '+alt[b.dataset.l];});}
+}</script></body></html>
