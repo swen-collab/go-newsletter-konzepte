@@ -61,8 +61,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .try h3,.try h4,.frei h4{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#5c5873}
 .try .tr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
 .try .tr span{font-size:13px;font-weight:700;min-width:62px}
-.try .seg{border-color:#d9d5e8;background:#fff}
-.try .seg button{color:#16141f;height:34px}
+.try .seg{border-color:#d9d5e8;background:#fff;display:flex;flex-direction:column;align-items:stretch;border-radius:14px;width:100%}
+.try .seg button{text-align:left;border-radius:10px;white-space:normal;height:auto;min-height:36px;padding:6px 12px}
+.try .seg button{color:#16141f}
 .try .seg button[aria-pressed=true]{background:#121016;color:#fff}
 .more{border-top:1px solid #ece9f4;padding-top:10px;margin-bottom:6px}
 .more summary{cursor:pointer;font-weight:700;color:#5b4de0;min-height:36px;display:flex;align-items:center}
@@ -149,13 +150,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .tline{font-size:14px;font-weight:600}
 .tline b{color:var(--vio2)}
 .tline button{background:none;border:0;color:var(--vio2);text-decoration:underline;font-weight:700;padding:0 4px;min-height:36px}
-.cats{position:sticky;top:58px;z-index:4;background:var(--ora);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px}
-.cats button{background:#fff;border:0;border-radius:8px;font-weight:800;font-size:12px;line-height:1.15;height:40px;text-transform:uppercase;padding:0 2px}
-.cats button[aria-selected=true]{background:var(--vio);color:#fff}
+.cats{position:sticky;top:58px;z-index:4;background:#fff;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;padding:8px 10px;border-bottom:3px solid var(--cc,var(--vio));box-shadow:0 4px 10px -6px rgba(0,0,0,.18)}
+.cats button{background:color-mix(in srgb,var(--c) 9%,#fff);color:var(--c);border:2px solid var(--c);border-radius:9px;font-weight:800;font-size:12px;line-height:1.15;height:42px;text-transform:uppercase;padding:0 2px;transition:background .15s,color .15s}
+.cats button[aria-selected=true]{background:var(--c);color:#fff;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 60%,#000)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 10px}
 .pc{position:relative;border:1px solid #e6e6e6;border-radius:12px;padding:8px 8px 10px;text-align:center;display:flex;flex-direction:column;background:#fff}
 .pc .tap{background:none;border:0;padding:0;display:block;width:100%}
 .pc img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.pbg{display:block;border-radius:12px;padding:4px;margin-bottom:6px}
 .pc .pnm{display:block;margin:6px 0 1px;font-size:15px;line-height:1.2;font-weight:700}
 .fl{color:#b8541a;font-size:13.5px;font-weight:600;line-height:1.25;min-height:2.5em;display:block}
 .pr{margin:6px 0 8px;font-weight:800;font-size:17px;color:var(--grn)}
@@ -172,6 +174,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .bar{position:absolute;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:1px solid #e4e4e4;box-shadow:0 -6px 18px rgba(0,0,0,.08);padding:10px 12px 12px}
 .b1{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;align-items:baseline}
 .b1 .sv{color:var(--grn);white-space:nowrap}
+@container scr (max-width:345px){.b1{flex-wrap:wrap;row-gap:0}.b1 .sv{margin-left:auto}}
 .bt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:7px 0 9px}
 .bt div{font-size:12px;font-weight:800;text-align:center;color:#767676}
 .bt i{display:block;height:6px;border-radius:3px;background:#eceaf6;margin-top:3px;overflow:hidden}
@@ -196,7 +199,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .lineB i.on{border-color:var(--vio);background:var(--vio)}
 .lineB i b{position:absolute;top:13px;left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:800;color:#767676;white-space:nowrap}
 .lineB i.on b{color:var(--vio2)}
-.thumbs{flex:1;display:flex;gap:8px;overflow-x:auto;padding:6px 6px 4px 2px;scrollbar-width:none}
+.thumbs{flex:1;min-width:0;display:flex;gap:8px;align-items:center;overflow:visible;padding:8px 4px 4px 2px}
+.thx{flex:none;min-width:44px;height:46px;border-radius:10px;border:2px solid var(--vio);background:#f4f2fc;color:var(--vio2);font:800 13px Montserrat,sans-serif;padding:0 6px}
 .th{position:relative;flex:none;width:46px;height:46px;border-radius:10px;background:#f4f2fc center/cover;border:1px solid #eee}
 .th button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:11px;border:0;background:#111;color:#fff;font-size:13px;line-height:1;padding:0}
 .th.ph{border:2px dashed #d6d1ee;background:#fff;display:grid;place-items:center;color:#b7b0e0;font-weight:800}
@@ -218,6 +222,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:22px;border:0;background:#f2f2f2;font-size:20px;z-index:2}
 .sb{overflow:auto;padding:0 18px 12px}
 .pim{height:190px;border-radius:14px;display:grid;place-items:center;margin:4px 0 12px;touch-action:none}
+.car{position:relative;margin:4px 0 12px;border-radius:14px;background:var(--bg);overflow:hidden}
+.carx{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:230px;outline-offset:-3px}
+.carx::-webkit-scrollbar{display:none}
+.cs{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;height:100%}
+.cs img{max-height:214px;max-width:92%;object-fit:contain}
+.cs.ph{background:#fff}.cs.ph img{max-height:230px;max-width:100%}
+.cnav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:18px;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.18);font:800 22px/1 sans-serif;color:#111;display:none}
+.cp{left:8px}.cn{right:8px}
+.desk .cnav,.car:hover .cnav{display:block}
+.cdots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:2px}
+.cdots button{width:24px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center}
+.cdots button::after{content:'';width:8px;height:8px;border-radius:4px;background:rgba(0,0,0,.28)}
+.cdots button[aria-current=true]::after{background:#111;width:18px}
 .pim img{height:170px;width:auto;max-width:90%;object-fit:contain}
 .cat1{font-size:13px;font-weight:700;color:#666}
 .pn{margin:0;font:900 26px/1.05 Muller,Montserrat,sans-serif;margin:2px 0 4px;text-transform:uppercase}
@@ -260,6 +277,41 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .v1 p{margin:0;font-size:14px;font-weight:600;line-height:1.35}
 .v1 p small{display:block;font-weight:500;color:#555;font-size:13px}
 .v1 .go{width:100%;margin-top:10px}
+.go.o{background:#f3843c;color:#16141f}.go.o:hover{background:#e8742a}
+.go.ghost{background:#fff;color:var(--vio2);border:2px solid var(--vio);margin-top:8px}
+.lrx{grid-template-columns:48px 1fr auto 36px}
+.lr .del{width:36px;height:36px;border-radius:18px;border:1px solid #ddd;background:#fff;font-size:16px;color:#111}
+.lr img{border-radius:8px}
+.neu{border:0;background:#e9f7ee;color:#14532d;font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px;min-height:36px}
+.kai{background:#f3fbf5;border:1px solid #bfe5cb;border-radius:12px;padding:10px 12px;margin:12px 0;font-size:13.5px}
+.kai ul{margin:6px 0 0;padding:0;list-style:none}.kai li{padding:5px 0;border-top:1px solid #dcefe2}.kai li:first-child{border:0}
+.kai span{display:block;color:#555;font-style:italic}.kai em{display:block;font-style:normal;font-weight:700;color:#14532d}
+.wn li{grid-template-columns:28px 1fr auto}
+.rs{margin-top:8px;border:1px solid #ccc;background:#fff;border-radius:8px;padding:6px 10px;font-weight:700;min-height:36px}
+.nkh .slots{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.nkh .slots{justify-content:center}
+.slot{width:50px;height:50px;border-radius:12px;border:2px dashed #a99ff0;display:grid;place-items:center;color:var(--vio2);font:800 16px Montserrat,sans-serif;background:#fff center/86% no-repeat;position:relative}
+.slot.on{border:2px solid var(--vio);background-size:86%}
+.slot.gs{border-color:#f3843c;color:#b9480f}.slot em{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);background:#ffd28c;color:#111;font:800 9.5px Montserrat,sans-serif;font-style:normal;border-radius:6px;padding:0 4px;text-transform:uppercase}
+.nkh .rules{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:10px;font-size:12.5px;font-weight:700;color:#14532d}
+.lock{position:relative;margin:16px 12px;background:#fff;border:2px solid var(--vio);border-radius:16px;padding:16px}
+.lock h2{margin:0 0 6px;font-size:19px}.lock p{margin:6px 0;font-size:14.5px;line-height:1.45}.lock .go{width:100%;margin-top:10px}
+.lineB.l4 i b{white-space:nowrap}
+.gpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gpick button{border:2px solid #e3e0ef;background:#fff;border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;min-height:44px}
+.gpick button[aria-pressed=true]{border-color:#16a34a;background:#f0fbf3}
+.gpick span{display:block;width:100%;border-radius:9px}.gpick img{width:100%;aspect-ratio:1;object-fit:contain}
+.gpick b{font-size:12px;line-height:1.2;text-align:center}.gpick small{color:#14532d;font-weight:700}
+.dtag{display:inline-block;background:#111;color:#ffd28c;font:800 10px Montserrat,sans-serif;border-radius:5px;padding:1px 5px;margin-right:4px;vertical-align:1px}
+.dl{display:block;color:#555;margin-top:2px}
+.dsum{position:relative;margin:12px 0;border:2px solid #16a34a;background:#f0fbf3;border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:14px}
+.dsum b{color:#14532d}.dsum small{grid-column:1/-1;color:#444}
+.dline{display:flex;gap:6px;align-items:center;margin:10px 16px;padding:8px 10px;background:#f6f5fa;border-radius:10px;font-size:13.5px}.dline span{margin-left:auto;color:#14532d;font-weight:700}
+.cbody .ko,.cbody .kmsg,.cbody .dsum{margin-left:16px;margin-right:16px}.ko{padding-top:6px}
+.ko label{display:block;font-size:12px;color:#555;margin:6px 0 2px}.kin{border:1px solid #ccc;border-radius:8px;padding:10px;font-size:14px;background:#fafafa}
+.kmsg{position:relative;margin:12px 0;border-radius:12px;padding:12px;font-size:14px}.kmsg p{margin:6px 0}
+.kmsg.bad{background:#fff4ed;border:2px solid #f3843c}.kmsg.ok{background:#f0fbf3;border:2px solid #16a34a}
+.back2{width:100%;margin-top:8px;background:none;border:0;color:var(--vio2);font-weight:700;text-decoration:underline;min-height:40px}
 .v2{position:absolute;right:0;z-index:17;width:236px;background:#fff;border:2px solid var(--vio);border-right:0;border-radius:14px 0 0 14px;box-shadow:-6px 6px 20px rgba(0,0,0,.15);padding:12px 12px 12px 14px;animation:sl .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes sl{from{transform:translateX(100%)}}
 .v2 p{margin:0 22px 8px 0;font-size:13.5px;font-weight:700;line-height:1.3}
@@ -421,7 +473,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .kv2 .kbig{font:900 24px/1 Muller,Montserrat,sans-serif;color:var(--go);display:block;margin-right:34px}
 .kv2 p{margin:6px 0 10px;font-size:13px;font-weight:600;line-height:1.35;color:#e4e1ee}
 .kv2 .x{width:36px;height:36px;top:6px;right:6px;font-size:16px;background:#2a2732;color:#fff}
-@container scr (max-width:370px){.lg{display:none}.go{padding:0 12px}.tot b{font-size:16px}.kh1{font-size:33px}.khimg{width:132px}.kpct{font-size:15px}.kmin{font-size:11px}.kdo{display:none}.krate span{display:none}.ksh{display:inline}.kmix h2 small{display:none}.kmc{grid-template-columns:80px minmax(0,1fr)}.kmc .ims{width:80px;height:80px}}
+@container scr (max-width:440px){.lg{display:none}}
+@container scr (max-width:370px){.go{padding:0 12px}.tot b{font-size:16px}.kh1{font-size:33px}.khimg{width:132px}.kpct{font-size:15px}.kmin{font-size:11px}.kdo{display:none}.krate span{display:none}.ksh{display:inline}.kmix h2 small{display:none}.kmc{grid-template-columns:80px minmax(0,1fr)}.kmc .ims{width:80px;height:80px}}
 @container scr (max-width:340px){.kh1{font-size:30px}.khimg{width:124px;right:-16px}.kgift{font-size:11.5px;padding:0 9px}.headA .h1{font-size:27px}.headA{padding-left:10px;padding-right:10px}.tseg{font-size:13.5px}.tlab span{font-size:10.5px}}
 @container scr (min-width:720px){
  .grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1100px;margin:0 auto;gap:16px;padding:20px}
@@ -443,6 +496,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .kcatrow{grid-template-columns:repeat(4,minmax(0,170px));justify-content:center}
  .kchips{justify-content:center;flex-wrap:wrap}
 }
+@media (max-width:1440px){.steps small{display:none}.steps button{padding-right:9px;gap:6px}.steps{gap:5px}}
+@media (max-width:1180px){.ttl span{display:none}}
+@media (max-width:1060px){.steps button:not([aria-selected=true]) b{display:none}.steps button:not([aria-selected=true]){padding-right:5px}}
 @media (max-width:820px){
  :root{--topH:116px}
  html,body{overflow:hidden}
@@ -472,6 +528,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .r1{gap:6px}.steps{margin-left:0;gap:4px}
  .steps button[aria-selected=true]{padding-right:8px}
 }
+@media (max-width:420px){.glogo{display:none}}
 @media (max-width:360px){
  .steps button[aria-selected=true] b{display:none}
  .steps button[aria-selected=true]{padding-right:5px}
@@ -487,10 +544,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   <img class="glogo" src="logo.png" alt="Gamers Only">
   <div class="ttl"><b>Bundle Builder</b><span>Vorschlag zum Durchklicken</span></div>
   <nav class="steps" role="tablist" aria-label="Schritte">
-   <button role="tab" data-p="1"><i>1</i><span><b>Hotfix</b><small>ein Satz raus</small></span></button><button role="tab" data-p="2"><i>2</i><span><b>Seite</b><small>neuer Aufbau</small></span></button><button role="tab" data-p="3"><i>3</i><span><b>Pop-up</b><small>Infos je Sorte</small></span></button><button role="tab" data-p="4"><i>4</i><span><b>Warenkorb</b><small>Hinweis</small></span></button>
+   <button role="tab" data-p="1"><i>1</i><span><b>Hotfix</b><small>ein Satz raus</small></span></button><button role="tab" data-p="2"><i>2</i><span><b>Seite</b><small>neuer Aufbau</small></span></button><button role="tab" data-p="3"><i>3</i><span><b>Pop-up</b><small>Infos je Sorte</small></span></button><button role="tab" data-p="4"><i>4</i><span><b>Warenkorb</b><small>Hinweis</small></span></button><button role="tab" data-p="5"><i>5</i><span><b>Neukunden</b><small>2+2+1-Deal</small></span></button>
   </nav>
   <span class="sp"></span>
-  <button class="send" id="send">Feedback senden <em id="cntOk">0/4</em></button>
+  <button class="send" id="send">Feedback senden <em id="cntOk">0/5</em></button>
  </div>
  <div class="row r2" id="ctlRow"></div>
 </header>
@@ -506,42 +563,62 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const eur=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',')+'€';
 const TIERS=[{r:10,min:50,q:2},{r:15,min:100,q:4},{r:20,min:150,q:6},{r:25,min:200,q:8},{r:30,min:300,q:10}];
 const CATS=['Energy Drinks','Vitamin Drinks','Ghost Drinks','Shaker'],CAT1=['Energy Drink','Vitamin Drink','Ghost Drink','Shaker'];
+const CATC=['#5B4DE0','#B8306A','#0B6E5A','#A8420E'];
+const NKMAX=4,GIFTS=['retro-xl-shaker-classic-clear','retro-xl-shaker-powerful-pink','retro-xl-shaker-gg-green'];
 const MAX=20;
 const I={menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',cart:'<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>',chat:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>',box:'<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',plus:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>',bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',tag:'<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>'};
 let D=[],BY={};
-const S={p:2,m:'nach',d:'phone',head:'A',bar:'A',v:'V1',fall:'zwei',unit:'d',cat:0,b:{},list:false,sheet:null,p4:'cart',v2x:false,ds:'klar',f:'',fb:{1:{s:'',t:''},2:{s:'',t:''},3:{s:'',t:''},4:{s:'',t:''}},dz:''};
+const S={p:2,m:'nach',d:'phone',head:'A',bar:'B',v:'V1',fall:'zwei',unit:'d',cat:0,b:{},list:false,sheet:null,p4:'cart',v2x:false,ds:'klar',f:'',fb:{1:{s:'',t:''},2:{s:'',t:''},3:{s:'',t:''},4:{s:'',t:''},5:{s:'',t:''}},dz:'',
+ nk:{},kunde:'neu',nks:'page',gift:'',ci:0};
+const NSTEP=5;
 let lastAdd=null;
 
 
 const N={
-1:{t:'Paket 1 · Hotfix',lead:'Der Satz zu Codes kommt raus. Geht live, sobald ihr Ja sagt.',items:[
- ['E','Euer Wunsch','„Codes und Aktion gelten zusätzlich“ soll weg.'],
- ['E','Unsere Lösung','<p>Die vierte Spalte „Codes einlösen“ fliegt komplett raus. Ihr Text lautet heute „Influencer- oder Aktionscodes gehen zusätzlich. Dein Vault-Rabatt bleibt trotzdem erhalten.“</p><p>Den Satz gibt es nur hier. Start-, Produkt-, Warenkorb- und FAQ-Seite haben wir geprüft.</p>'],
- ['','So prüft ihr es','<ul><li>Oben auf <b>Heute</b> tippen: das Bild der Live-Seite vom 03.12.</li><li>Auf <b>Neu</b>: nur noch drei Spalten. Auf dem Handy wischt man durch.</li></ul>'],
- ['','Aufwand und Rückweg','Eine Einstellung im Theme-Editor, ein paar Minuten. Zurück mit einem Klick. Einen Ersatz-Hinweis bauen wir nur, wenn ihr einen wollt. Mit Paket 2 ersetzt „So funktioniert\'s“ diese Spalten ohnehin.']]},
-2:{t:'Paket 2 · Seite',lead:'Neuer Name, kompakter Kopf und eine flache Leiste, die nie das Scrollen sperrt.',items:[
- ['A','Umbenennung','<p>Überall „Bundle Builder“: Titel, Leiste, Texte.</p><p>Seitentitel und Menüpunkt ändert euer Team im Shopify-Admin, dafür fehlen uns die Rechte. Die Adresse /pages/treasure-vault bleibt, damit Links aus Mails und Anzeigen weiter gehen.</p>'],
- ['C','Kopf (Above the Fold)','<p>Statt des großen Titelbilds sieht man im ersten Bildschirm Name, Rabatt-Stufen, „So funktioniert\'s“, die Reiter und schon die ersten Produkte, wie bei HOLY.</p><ul><li><b>Kopf A</b>: lila Band mit einer Stufen-Leiste, die von 10 bis 30 % kräftiger wird (Idee von HOLY). Erreichte Stufen bekommen einen Haken.</li><li><b>Kopf B</b>: drei kurze Schritte und ein Bundle-Bild, Stufen in einer Zeile.</li></ul>'],
- ['B','Leiste (Progression Bar)','<p>Angepinnt, etwa 135 statt 211 Pixel hoch. Fünf gleich breite Stufen, 30 % nicht mehr abgeschnitten. Mini-Bilder der Produkte im Bundle, Summe, Ersparnis und Knopf.</p><ul><li><b>Leiste A</b>: kompakt wie HOLY. Tippen auf die Bilder klappt die Liste auf, die Seite darunter bleibt scrollbar.</li><li><b>Leiste B</b>: Fortschrittslinie und eine Bildreihe zum Wischen, jedes Produkt mit ×.</li></ul><p>Der Chat-Knopf rutscht über die Leiste, statt sie zu verdecken.</p>'],
- ['','So prüft ihr es','<ul><li>Ein paar Drinks hinzufügen und zusehen, wie die Stufen springen.</li><li>Ab 50 € ist der Gratis-Shaker dabei, wie heute.</li><li>Leiste aufklappen und weiter scrollen.</li><li>Oben zwischen Kopf A/B und Leiste A/B wechseln.</li></ul>'],
- ['','Technik','Rabatt, Gratis-Shaker und Kasse laufen weiter über Rebuy, mit denselben Stufen wie heute (10 bis 30 % ab 50 bis 300 €). Neu ist nur die Oberfläche.']]},
-3:{t:'Paket 3 · Pop-up',lead:'Tippen auf eine Sorte öffnet Beschreibung und Geschmacksampel.',items:[
- ['D','Euer Wunsch','Pop-up je Produkt mit Beschreibung und Geschmacksampel.'],
- ['D','Unsere Lösung','<p>Ein Fenster von unten mit Bild, Sorte, Geschmack, Ampel, Beschreibung und Knopf zum Hinzufügen.</p><p>Die Ampel zeigt Süß, Sauer und Fruchtig als Punkte und als Zahl, in der Farbe der Sorte, wie auf den Produktseiten. Die Werte stehen schon bei allen 55 Drinks in den Produktdaten, es gibt nichts doppelt zu pflegen.</p><p>Shaker zeigen Bild und Beschreibung, ohne Ampel.</p>'],
- ['','Schließen','Kreuz, nach unten wischen, daneben tippen oder Zurück-Taste.'],
- ['','So prüft ihr es','<ul><li>Irgendeine Sorte antippen, auf Bild oder Namen.</li><li>Aus dem Fenster heraus hinzufügen: Leiste und Karte zählen mit.</li><li>Reiter Shaker: ohne Ampel.</li></ul>']]},
-4:{t:'Paket 4 · Warenkorb',lead:'Hinweis für Bestandskunden, ein Klick übernimmt die Drinks.',items:[
- ['F','Euer Wunsch','Im Warenkorb ein Hinweis auf den Bundle Builder: V1 im Warenkorb, V2 als Overlay am Rand. „Bundle Builder nutzen“ übernimmt den Warenkorb.'],
- ['F','Unsere Lösung','<ul><li><b>V1</b>: Kasten direkt unter den Produkten mit der echten Ersparnis.</li><li><b>V2</b>: kleines Fenster am rechten Rand, wegklickbar.</li><li>Klick: alles, was es im Bundle Builder gibt, wandert hinein, der Rabatt steht sofort da. Der Rest bleibt im Warenkorb.</li></ul>'],
- ['','Feste Regeln','<ul><li>Unter 50 € steht „Noch X € bis 10 %“ statt einer Ersparnis von 0 €.</li><li>Liegt schon ein Rabattcode im Warenkorb, kommt kein Hinweis. So verliert niemand seinen Code, auch nicht über einen Influencer-Link.</li></ul>'],
- ['','Eure Entscheidung','Wer zählt als Bestandskunde? Sicher erkennt der Shop nur eingeloggte Kunden mit früherer Bestellung. Unser Vorschlag: genau diese, ohne Warenkörbe mit Neukunden-Deal.'],
- ['','Test','Drei Gruppen: ohne Hinweis, V1, V2. Gewertet wird nach Gewinn pro Besuch, nicht nur nach Bestellungen.'],
- ['','So prüft ihr es','<ul><li>Oben Hinweis und Fall umschalten.</li><li>Dann auf „Bundle Builder nutzen“ tippen.</li></ul>']]}};
+1:{t:'Schritt 1 · Hotfix',lead:'Der Satz zu Codes kommt raus. Geht live, sobald ihr Ja sagt.',items:[
+ ['E','Euer Wunsch','„Codes und Aktion gelten zusätzlich“ soll weg, das stimmt seit Kurzem nicht mehr.'],
+ ['E','Stand heute (14.12.)','<p>Der Satz steht weiter live auf der Seite, in der vierten Spalte „Codes einlösen“: „Influencer- oder Aktionscodes gehen zusätzlich. Dein Vault-Rabatt bleibt trotzdem erhalten.“</p><p>Kunden lesen also noch eine Zusage, die nicht mehr gilt. Darum würden wir das gern vorziehen, unabhängig vom Rest.</p>'],
+ ['E','Unsere Lösung','<p>Die Spalte „Codes einlösen“ fliegt komplett raus. Den Satz gibt es nur hier. Start-, Produkt-, Warenkorb- und FAQ-Seite haben wir geprüft.</p>'],
+ ['','So prüft ihr es','<ul><li>Oben „Vorher“: das Bild der Live-Seite.</li><li>„Nachher“: nur noch drei Spalten.</li></ul>'],
+ ['','Aufwand und Rückweg','Eine Einstellung im Theme-Editor, ein paar Minuten. Zurück mit einem Klick. Mit dem neuen Bundle Builder (Schritt 2) ersetzt „So funktioniert\'s“ diese Spalten ohnehin.']]},
+2:{t:'Schritt 2 · Seite',lead:'Eure Wahl ist umgesetzt: Design Clean, Stufen in Dosen, Kopf A, Leiste B.',items:[
+ ['A','Umbenennung','<p>Überall „Bundle Builder“: Titel, Leiste, Texte. Seitentitel und Menüpunkt ändert euer Team im Shopify-Admin, dafür fehlen uns die Rechte. Die Adresse /pages/treasure-vault bleibt, damit Links aus Mails und Anzeigen weiter gehen.</p>'],
+ ['C','Kopf A mit Stufen in Dosen','<p>Lila Band, Stufen-Leiste 10 bis 30 % für 2, 4, 6, 8 und 10 Dosen. Erreichte Stufen bekommen einen Haken. Der Gratis-Shaker ist raus. Stattdessen zeigt der Kopf die Ersparnis in Euro an einem Beispiel (6 Energy-Dosen).</p><p><b>Dafür muss Rebuy umgestellt werden:</b> Die Stufen zählen heute nach Warenwert (50 bis 300 €). Rebuy kann Stufen nach Stückzahl. Shaker sollen dabei nicht als Dose zählen; das prüfen wir beim Einrichten.</p><p><b>Vergleich mit heute (Energy-Dosen à 29,90 €):</b></p><ul><li>Gleich: 2, 4, 6 und 8 Dosen.</li><li>Mehr Rabatt: 10 Dosen bekommen 30 % statt 25 % (209,30 € statt 224,25 €).</li><li>Weniger Rabatt: 7 Dosen bekommen 20 % statt 25 %, weil sie heute knapp über 200 € liegen.</li></ul>'],
+ ['G','Farbige Hintergründe hinter den Tubs','<p>Jede Sorte steht auf ihrer eigenen Farbe. Die Farbe kommt aus euren Produktdaten (dieselbe Farbe wie bei der Geschmacksampel auf der Produktseite), es gibt nichts extra zu pflegen. Shaker stehen auf einem hellen Orange.</p>'],
+ ['H','Reiter in eigenen Farben','<p>Energy lila, Vitamin pink, Ghost grün, Shaker orange. Nicht gewählt: weiß mit farbigem Rand, gewählt: voll in der Farbe. So sieht man sofort, dass es vier Bereiche zum Durchwechseln gibt. Die Farbe des gewählten Reiters wiederholt sich als Strich unter der Reiterzeile.</p>'],
+ ['B','Leiste B: aufklappen und entfernen','<ul><li>Die ersten Sorten stehen als Bild mit × in der Leiste (Handy 2, Desktop 5). Daneben zeigt „+3 ▴“, wie viele Sorten noch drin sind.</li><li>Ein Tipp darauf klappt das ganze Bundle auf: jede Sorte mit Preis, −, + und ×. So kommt man an jedes Produkt, egal wie viele es sind.</li><li>So korrigiert man den Mix direkt hier und nicht erst im Warenkorb.</li></ul>'],
+ ['','Neue Sorten','Beyblade X Green Grape Cyclone (Energy und Vitamin) ist dabei. Sortiment wie live am 14.12.: 27 Energy, 27 Vitamin, 3 Ghost, 16 Shaker.'],
+ ['!','Gratis-Shaker in Rebuy','In Rebuy ist an der ersten Stufe heute noch der Gratis-Shaker eingetragen (gelesen am 14.12.). Wenn er raus soll, nehmen wir ihn beim Umbau auch dort raus.']]},
+3:{t:'Schritt 3 · Pop-up',lead:'Neu: Bilder als Karussell, mit echten Fotos.',items:[
+ ['D','Euer Wunsch','„Richtig nice, gerne noch Bilder als Karussell, damit man sich das Produkt ohne die Swirl-Deko oder als Echtbild anschauen kann.“'],
+ ['D','Unsere Lösung','<ul><li>Die Bilder sind dieselben wie auf der Produktseite im Shop: zuerst das Produktbild, danach die echten Fotos.</li><li>Bei 8 Produkten hat der Shop nur ein Bild, dort gibt es kein Karussell. Mehr Fotos dort hochladen, dann erscheinen sie automatisch.</li><li>Wischen, Pfeile (Desktop) oder Punkte antippen.</li><li>Darunter wie in Runde 1: Sorte, Geschmack, Ampel, Beschreibung und Hinzufügen.</li></ul>'],
+ ['','Schließen','Kreuz, Griff oben nach unten ziehen, daneben tippen oder Zurück-Taste. Wischen im Karussell schließt das Fenster nicht mehr aus Versehen.'],
+ ['','So prüft ihr es','<ul><li>Eine Sorte antippen, durch die Bilder wischen.</li><li>Shaker ausprobieren: auch dort mehrere Fotos.</li></ul>']]},
+4:{t:'Schritt 4 · Warenkorb',lead:'Variante V1 mit Ersparnis in Euro, oranger Knopf, kein Gratis-Shaker.',items:[
+ ['F','Euer Feedback','V1 gefällt euch. Gratis-Shaker raus, Euro-Ersparnis bleibt, Knopf orange statt lila.'],
+ ['F','Umgesetzt','<ul><li>Der Kasten nennt die Ersparnis in Euro, groß und als Erstes.</li><li>Kein Gratis-Shaker mehr im Text.</li><li>Knopf „Bundle Builder nutzen“ in GO-Orange, damit nicht alles lila ist.</li><li>V2 und „ohne“ sind raus.</li></ul>'],
+ ['F','Wer sieht den Hinweis?','<p><b>Bestandskunde</b> ist nach eurer Definition jeder, der schon einmal bestellt hat, auch nur den Neukunden-Deal.</p><ul><li>Eingeloggter Bestandskunde: Hinweis.</li><li>Eingeloggter Neukunde (noch nie bestellt): kein Hinweis. Für ihn gibt es den Neukunden-Deal.</li><li>Neukunden-Deal im Warenkorb: kein Hinweis.</li><li>Rabattcode im Warenkorb: kein Hinweis. So verliert niemand seinen Code, auch nicht über einen Influencer-Link.</li><li>Nicht eingeloggt: Der Shop weiß erst an der Kasse, wer es ist. Vorschlag: Hinweis zeigen. Die Ersparnis stimmt für alle, und der Neukunden-Deal bleibt über Anzeigen und Startseite erreichbar.</li></ul>'],
+ ['','So prüft ihr es','<ul><li>Links den Fall umschalten.</li><li>Auf „Bundle Builder nutzen“ tippen: die Drinks wandern mit, der Rabatt steht sofort da.</li></ul>']]},
+5:{t:'Schritt 5 · Neukunden-Deal',lead:'Gleiche Umsetzung wie der Bundle Builder, dazu zwei Sperren: nur einmal pro Bestellung und nur für die erste Bestellung.',items:[
+ ['N','Euer Wunsch','„Die gleiche Umsetzung müsste dann noch für den 2+2+1-Neukunden-Deal stattfinden.“ Dazu: Der Deal darf nicht mehrfach in den Warenkorb und nicht von Bestandskunden nutzbar sein.'],
+ ['N','Heute live (gelesen 14.12.)','<p>Rebuy-Bundle „2+2+1“: ab 4 Tubs 50 % auf das ganze Bundle, dazu ein Retro-Shaker gratis. Reiter Energy (27), Vitamin (27), Ghost (3). Man kann mehr als 4 Tubs nehmen und das Paket mehrmals in den Warenkorb legen. Rebuy prüft nicht, ob jemand schon bestellt hat.</p>'],
+ ['N','Neu: gleiche Oberfläche','<ul><li>Kopf wie beim Bundle Builder: „4 Tubs wählen, nur 2 zahlen“, darunter vier Plätze plus Shaker-Platz, die sich füllen.</li><li>Farbige Reiter und Tubs, Pop-up mit Karussell, Leiste B mit × und Aufklappen, wie in Schritt 2 und 3.</li><li>Ersparnis in Euro statt nur „50 %“.</li><li>Sind 4 Tubs drin, öffnet sich die Shaker-Wahl (die drei Retro-Shaker aus dem heutigen Deal).</li></ul>'],
+ ['S1','Sperre 1: nur einmal','<ul><li>Genau 4 Tubs. Danach sind alle Plus-Knöpfe gesperrt („Paket voll“).</li><li>Liegt der Deal im Warenkorb, zeigt die Seite „Dein Deal liegt schon im Warenkorb“ statt der Auswahl. Ein zweites Paket geht nicht.</li><li>Mehr Drinks führen in den Bundle Builder.</li></ul>'],
+ ['S2','Sperre 2: nur erste Bestellung','<ul><li><b>Eingeloggt und schon bestellt:</b> Die Seite zeigt gleich „Der Deal gilt für deine erste Bestellung“ und den Weg in den Bundle Builder.</li><li><b>Nicht eingeloggt:</b> Die Seite kann es nicht wissen. Geprüft wird an der Kasse, sobald die E-Mail feststeht. Hat sie schon bestellt, fällt der 50-%-Rabatt weg, mit kurzer Erklärung.</li></ul><p><b>Grenzen, ehrlich gesagt:</b></p><ul><li>Ein Gast sieht den Rabatt im Warenkorb und verliert ihn erst an der Kasse. Das kann enttäuschen. Gegenmittel: auf der Deal-Seite klar sagen „nur für deine erste Bestellung“ (steht oben im Kopf).</li><li>Wer mit einer neuen E-Mail bestellt, wird als Neukunde erkannt. Das lässt sich nur mit Adressabgleich eingrenzen, nicht ganz verhindern.</li><li>Vorschlag: Neukunden-Deal und Bundle-Builder-Rabatt gelten nicht zusammen in einer Bestellung. Was meint ihr?</li></ul>'],
+ ['','Technik','<p>Den 50-%-Rabatt gibt heute Rebuys eigene Rabatt-Funktion. Die kennt keine Bestellungen des Kunden. Wir ersetzen sie durch eine eigene Shopify-Rabattfunktion: 50 % auf höchstens 4 Tubs, einmal pro Bestellung, nur wenn der Kunde noch nie bestellt hat. Laut Shopify-Doku kennt so eine Funktion die Zahl der bisherigen Bestellungen, sobald der Kunde erkannt ist.</p><p>Ob die Kasse auch Gäste ohne Login über die E-Mail erkennt, testen wir zuerst auf einem Vorschau-Theme mit Testbestellungen, bevor etwas live geht.</p>'],
+ ['','So prüft ihr es','<ul><li>4 Tubs wählen, Shaker aussuchen, in den Warenkorb, dann „Zurück zum Deal“.</li><li>Links bei „Kunde“ auf „schon bestellt, eingeloggt“ stellen.</li><li>„schon bestellt, Gast“: in den Warenkorb, dann „Zur Kasse“.</li></ul>']]}};
+const KAI={
+1:['„Hotfix: offen“','Noch keine Entscheidung. Der Satz steht weiter live, deshalb fragen wir noch einmal.'],
+2:[['Design Clean, Stufen in Dosen, Kopf A, Leiste B','Genau so eingestellt, Max und die Varianten sind raus.'],['Farbige Hintergründe hinter den Tubs','Jede Sorte auf ihrer Farbe.'],['Reiter ED, VD, GD, Shaker in verschiedenen Farben','Lila, pink, grün, orange.'],['Leiste: aufklappen und × bei mehr als 2 Produkten','Bundle aufklappbar, jede Sorte mit −, + und ×.'],['Gratis-Shaker raus','Aus Kopf, Leiste und Erklärung entfernt.']],
+3:[['Bilder als Karussell, ohne Swirl-Deko oder als Echtbild','Karussell mit allen Fotos aus dem Shop.']],
+4:[['V1','Nur noch V1.'],['Gratis-Shaker raus, Euro-Ersparnis gut','Ersparnis in Euro groß, Shaker raus.'],['Knopf orange statt lila','Umgestellt.'],['Bestandskunde = schon einmal bestellt, auch per Neukunden-Deal','So umgesetzt, siehe Fälle.']],
+5:[['Gleiche Umsetzung für den 2+2+1-Deal','Neue Seite im selben Design.'],['Nicht mehrfach in den Warenkorb','Genau 4 Tubs, ein Paket pro Bestellung.'],['Nicht für Bestandskunden','Sperre auf der Seite und an der Kasse.']]};
 
 const VOR={1:[['4-spalten','Live-Seite heute: vier Spalten zum Wischen, „Codes einlösen“ ist die vierte']],
 2:[['1-kopf','Erster Bildschirm heute: Titelbild über die ganze Höhe, darunter die Leiste'],['2-liste','Gescrollt: Leiste etwa 211 px hoch, 30 % rechts abgeschnitten, Chat-Knopf liegt darüber'],['3-leiste-offen','Leiste aufgeklappt: deckt zwei Drittel ab, die Seite lässt sich nicht mehr scrollen']],
 3:[['2-liste','Tippen auf eine Sorte: nichts passiert']],
-4:[['5-warenkorb','Warenkorb heute (Rebuy Smart Cart), ohne Hinweis auf den Bundle Builder']]};
+4:[['5-warenkorb','Warenkorb heute (Rebuy Smart Cart), ohne Hinweis auf den Bundle Builder']],
+5:[['5-neukunden-kopf','Neukunden-Deal heute: erster Bildschirm mit großem Bild, „Mein Bundle 0/4“'],['5-neukunden-liste','Gescrollt: Reiter Energy, Vitamin, Ghost, alle Knöpfe lila. Mehr als 4 Tubs und das Paket mehrmals gehen heute']]};
 
 
 const sub=()=>Object.entries(S.b).reduce((a,[h,q])=>a+BY[h].p*q,0);
@@ -559,78 +636,64 @@ const gap=(n,m)=>{const g=thr(n)-m;return DM()?`${g} ${g===1?'Dose':'Dosen'}`:eu
 const tierOf=v=>{let t=-1;TIERS.forEach((x,i)=>{if(v>=thr(x)-1e-9)t=i});return t};
 const rate=v=>{const t=tierOf(v);return t<0?0:TIERS[t].r};
 function status(v){const m=MV(),t=tierOf(m),n=TIERS[t+1];
- if(v===0)return `Ab ${GIFT()} gibt's 10 % und einen Gratis-Shaker`;
- if(t<0)return `Noch ${gap(n,m)} bis 10 % + Gratis-Shaker`;
+ if(v===0)return `Ab ${GIFT()} gibt's 10 % Rabatt`;
+ if(t<0)return `Noch ${gap(n,m)} bis 10 %`;
  if(n)return `Noch ${gap(n,m)} bis ${n.r} %`;
  return '30 % geschafft, mehr geht nicht';}
 function fill(i,m){const lo=i?thr(TIERS[i-1]):0,hi=thr(TIERS[i]);return Math.max(0,Math.min(1,(m-lo)/(hi-lo)))}
 
 
-const mk=(l,css)=>`<button class="mk" data-mk="${l}" style="${css}" aria-label="Notiz ${l}">${l}</button>`;
-const chrome=(badge)=>`<div class="mq"><span>Kostenloser Versand ab 70€ &nbsp;&nbsp;&nbsp; Kostenloser Versand ab 70€ &nbsp;&nbsp;&nbsp; Kostenloser Versand ab 70€</span></div>
+const mk=(l,css)=>!(N[S.p]&&N[S.p].items.some(x=>x[0]===l))?'':`<button class="mk" data-mk="${l}" style="${css}" aria-label="Notiz ${l}">${l}</button>`;
+const chrome=(badge)=>`<div class="mq"><span>Kostenloser Versand ab 60€ &nbsp;&nbsp;&nbsp; Kostenloser Versand ab 60€ &nbsp;&nbsp;&nbsp; Kostenloser Versand ab 60€</span></div>
 <div class="hd"><button class="ic" aria-label="Menü">${I.menu}</button><img src="logo.png" alt="Gamers Only"><button class="ic" aria-label="Suche">${I.search}</button><button class="ic" aria-label="Warenkorb">${I.cart}${badge?`<span class="badge">${badge}</span>`:''}</button></div>`;
 function ctlHTML(h){const q=S.b[h]||0;
+ if(S.p===5&&S.m==='nach'){const full=cnt()>=NKMAX;return q?`<div class="qty"><button data-dec="${h}" aria-label="Eins weniger">−</button><b>${q}</b><button data-inc="${h}" aria-label="Eins mehr" ${full?'disabled':''}>+</button></div>`:`<button class="add" data-inc="${h}" ${full?'disabled':''}>${full?'Paket voll':'Hinzufügen'}</button>`}
  return q?`<div class="qty"><button data-dec="${h}" aria-label="Eins weniger">−</button><b>${q}</b><button data-inc="${h}" aria-label="Eins mehr">+</button></div>`:`<button class="add" data-inc="${h}">${K()?'+ Rein damit':'Hinzufügen'}</button>`}
-function priceHTML(x){const r=rate(MV());return r?`<div class="pr">${eur(x.p*(1-r/100))}<s>${eur(x.p)}</s></div>`:`<div class="pr plain">${eur(x.p)}</div>`}
-function card(x){return `<div class="pc" data-card="${x.h}"><button class="tap" data-open="${x.h}"><img src="${esc(x.i)}" alt="" loading="lazy"><span class="pnm">${esc(x.n)}</span><span class="fl">${esc(x.g||'')}</span></button><div class="prw">${priceHTML(x)}</div><div class="ctl">${ctlHTML(x.h)}</div></div>`}
+function priceHTML(x){if(S.p===5)return `<div class="pr">${eur(x.p/2)}<s>${eur(x.p)}</s></div>`;const r=rate(MV());return r?`<div class="pr">${eur(x.p*(1-r/100))}<s>${eur(x.p)}</s></div>`:`<div class="pr plain">${eur(x.p)}</div>`}
+const bgOf=x=>x.c?`color-mix(in srgb,${x.c} 30%,#fff)`:`color-mix(in srgb,${CATC[x.s]} 16%,#fff)`;
+function card(x){return `<div class="pc" data-card="${x.h}"><button class="tap" data-open="${x.h}"><span class="pbg" style="background:${esc(bgOf(x))}"><img src="${esc(x.i)}" alt="" loading="lazy"></span><span class="pnm">${esc(x.n)}</span><span class="fl">${esc(x.g||'')}</span></button><div class="prw">${priceHTML(x)}</div><div class="ctl">${ctlHTML(x.h)}</div></div>`}
 
-function headA(){return `<div class="head headA">${mk('A','top:12px;right:12px')}${mk('C','bottom:52px;right:12px')}<h1 class="h1">Bundle Builder</h1><p class="sub">Je mehr im Mix, desto mehr sparst du</p><div class="tiers" id="tiers"></div><span class="gift">🎁 Gratis-Shaker ab ${GIFT()}</span><br><button class="how" data-how>So funktioniert's</button></div>`}
+function headA(){return `<div class="head headA">${mk('A','top:12px;right:12px')}${mk('C','bottom:52px;right:12px')}<h1 class="h1">Bundle Builder</h1><p class="sub">Je mehr im Mix, desto mehr sparst du</p><div class="tiers" id="tiers"></div><span class="gift">Beispiel: 6 Energy-Dosen, du sparst <b>${eur(6*29.9*.2)}</b></span><br><button class="how" data-how>So funktioniert's</button></div>`}
 function headB(){return `<div class="head">${mk('A','top:14px;right:12px')}${mk('C','top:66px;right:12px')}<h1 class="h1">Bundle Builder</h1><p class="sub">Bau deinen Mix, spar bis zu <b>30 %</b></p><div class="strip" role="img" aria-label="Shaker und Dosen"></div><div class="steps3"><div class="st"><i>1</i>Drinks und Shaker wählen</div><div class="st"><i>2</i>Rabatt steigt automatisch</div><div class="st"><i>3</i>Ab in den Warenkorb</div></div><div class="tline"><b>10 %</b> ab 50 € bis <b>30 %</b> ab 300 € · Gratis&#8209;Shaker ab 50&nbsp;€<button data-how>Alle Stufen</button></div></div>`}
 function tiersHTML(){const v=sub(),m=MV(),t=tierOf(m);return `<div class="tbar">${TIERS.map((x,i)=>`<div class="tseg${i<=t?' on':''}"><b>${i<=t?'✓ ':''}${x.r} %</b></div>`).join('')}</div><div class="tlab">${TIERS.map(x=>`<span>${lbl(x)}</span>`).join('')}</div>`}
 
-function builder(){if(K())return builderK();
+function catsHTML(n,cat){return `<div class="cats" role="tablist" aria-label="Kategorien" style="--cc:${CATC[cat]}">${CATS.slice(0,n).map((c,i)=>`<button role="tab" data-cat="${i}" aria-selected="${i===cat}" style="--c:${CATC[i]}">${c.replace(' ','<br>')}</button>`).join('')}</div>`}
+function builder(){if(K())return builderK();if(S.p===5)return dealPage();
  const cat=S.cat>3?3:S.cat,list=D.filter(x=>x.s===cat);
- return `${chrome(0)}${S.head==='A'?headA():headB()}<div class="cats" role="tablist">${CATS.map((c,i)=>`<button role="tab" data-cat="${i}" aria-selected="${i===cat}">${c.replace(' ','<br>')}</button>`).join('')}</div>
- <div class="grid" style="position:relative">${S.p===3?mk('D','top:4px;left:4px'):''}${list.map(card).join('')}</div>`}
+ return `${chrome(0)}${S.head==='A'?headA():headB()}${catsHTML(4,cat)}
+ <div class="grid" style="position:relative">${S.p===3?mk('D','top:4px;left:4px'):mk('G','top:4px;left:4px')+mk('H','top:4px;right:4px')}${list.map(card).join('')}</div>`}
 
 function barHTML(){if(K())return barK();
  const v=sub(),m=MV(),r=rate(m),c=cnt(),items=Object.entries(S.b),sv=v*r/100;
- const tot=`<div class="tot"><b>${eur(v-sv)}</b>${r?`<s>${eur(v)}</s>`:''}</div>`;
+ const tot=`<div class="tot"><b>${eur(v-sv)}</b>${r?`<s>${eur(v)}</s>`:''}</div>`;if(S.p===5)return dealBar();
  const btn=`<button class="go" ${c?'':'disabled'} data-checkout><span class="lg">In den </span>Warenkorb</button>`;
- const head=`<div class="b1"><span>${status(v)}</span>${sv?`<span class="sv">${r} % · −${eur(sv)}</span>`:''}</div>`;
+ const head=`<div class="b1"><span>${status(v)}</span>${sv?`<span class="sv">Du sparst ${eur(sv)}</span>`:''}</div>`;
  if(S.bar==='A'){
   const vis=items.length>3?items.slice(0,2):items;const th=vis.map(([h])=>`<span style="background-image:url(${esc(BY[h].i)})"${h===lastAdd?' class="pop"':''}></span>`).join('')+(items.length>3?`<span>+${items.length-2}</span>`:'');
   const ph=c?'':'<span class="ph"></span><span class="ph"></span><span class="ph"></span>';
   return `<div class="bar" id="bar">${mk('B','top:-13px;left:12px')}${head}<div class="bt">${TIERS.map((x,i)=>`<div class="${m>=thr(x)?'on':''}">${x.r} %<i><u style="width:${fill(i,m)*100}%"></u></i></div>`).join('')}</div><div class="b3"><button class="stack" data-list aria-expanded="${S.list}" aria-label="${c}/${MAX} Bundle ansehen">${th||ph}${c?'<em aria-hidden="true">▴</em>':''}</button>${tot}${btn}</div></div>`}
- const th=items.map(([h,q])=>`<div class="th${h===lastAdd?' pop':''}" style="background-image:url(${esc(BY[h].i)})">${q>1?`<em>${q}×</em>`:''}<button data-del="${h}" aria-label="Entfernen">×</button></div>`).join('')||'<div class="th ph">+</div><div class="th ph">+</div>';
- return `<div class="bar" id="bar">${mk('B','top:-13px;left:12px')}${head}<div class="lineB"><u style="width:${Math.min(1,(tierOf(m)+1+(tierOf(m)<4?fill(tierOf(m)+1,m):0))/5)*100}%"></u>${TIERS.map((x,i)=>`<i class="${m>=thr(x)?'on':''}" style="left:${(i+1)*20-2}%"><b>${x.r} %</b></i>`).join('')}</div><div class="b3"><div class="thumbs">${th}</div>${tot}${btn}</div></div>`}
+ return `<div class="bar" id="bar">${mk('B','top:-13px;left:12px')}${head}<div class="lineB"><u style="width:${Math.min(1,(tierOf(m)+1+(tierOf(m)<4?fill(tierOf(m)+1,m):0))/5)*100}%"></u>${TIERS.map((x,i)=>`<i class="${m>=thr(x)?'on':''}" style="left:${(i+1)*20-2}%"><b>${x.r} %</b></i>`).join('')}</div><div class="b3">${thumbsHTML(items)}${tot}${btn}</div></div>`}
+function thumbsHTML(items){const c=items.reduce((a,[,q])=>a+q,0),vis=items.slice(0,S.d==='desk'?5:(($('#scr')||{}).clientWidth||375)<=345?1:2),more=items.length-vis.length;
+ const th=vis.map(([h,q])=>`<div class="th${h===lastAdd?' pop':''}" style="background-image:url(${esc(BY[h].i)});background-color:${esc(bgOf(BY[h]))}">${q>1?`<em>${q}×</em>`:''}<button data-del="${h}" aria-label="${esc(BY[h].n)} entfernen">×</button></div>`).join('');
+ return `<div class="thumbs">${th||'<div class="th ph">+</div><div class="th ph">+</div>'}${c?`<button class="thx" data-list aria-expanded="${S.list}" aria-label="Bundle ${S.list?'zuklappen':'aufklappen'}, ${c} Produkte">${more?`+${more} `:''}<span aria-hidden="true">${S.list?'▾':'▴'}</span></button>`:''}</div>`}
 
 function listHTML(){const items=Object.entries(S.b),gift=K()&&giftOn()?'<div class="lr"><span class="kgi" aria-hidden="true">✓</span><span>Gratis-Shaker<br><small>ist ab ${GIFT()} dabei</small></span><b class="kchip">0,00€</b></div>':'';
- return `<div class="list" id="list"><h5>Dein Bundle (${cnt()})<button class="ic" data-list aria-label="Zuklappen">⌄</button></h5>${gift}${items.length?items.map(([h,q])=>`<div class="lr"><img src="${esc(BY[h].i)}" alt=""><span>${esc(CAT1[BY[h].s])}<br>${esc(BY[h].n)}</span>${ctlHTML(h)}</div>`).join(''):'<p style="margin:6px 0;font-size:14px">Noch leer. Tipp auf „Zum Bundle hinzufügen“.</p>'}</div>`}
+ return `<div class="list" id="list"><h5>Dein Bundle (${cnt()})<button class="ic" data-list aria-label="Zuklappen">⌄</button></h5>${gift}${items.length?items.map(([h,q])=>`<div class="lr lrx"><img src="${esc(BY[h].i)}" alt="" style="background:${esc(bgOf(BY[h]))}"><span>${esc(CAT1[BY[h].s])}<br>${esc(BY[h].n)}<br><small>${eur(BY[h].p*q)}</small></span>${ctlHTML(h)}<button class="del" data-del="${h}" aria-label="${esc(BY[h].n)} entfernen">×</button></div>`).join(''):'<p style="margin:6px 0;font-size:14px">Noch leer. Tipp auf „Hinzufügen“.</p>'}</div>`}
 
 function sheetHTML(h){if(K())return sheetK(h);const x=BY[h],r=rate(MV()),c=x.c||'#7061F0';
  const amp=x.a?`<div class="amp"><h3 class="h6">Geschmacksampel</h3>${['Süß','Sauer','Fruchtig'].map((l,i)=>`<div class="ar" aria-label="${l} ${x.a[i]} von 5"><span>${l}</span><span class="dots" style="--c:${esc(c)}">${[1,2,3,4,5].map(k=>`<i class="${k<=x.a[i]?'f':''}"></i>`).join('')}</span><b>${x.a[i]}/5</b></div>`).join('')}</div>`:'';
- return `<div class="bd" data-close></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="${esc(x.n)}"><div class="grab" id="grab"><i></i></div><button class="x" data-close aria-label="Schließen">✕</button><div class="sb"><div class="pim" id="pim" style="background:${esc(c)}22"><img src="${esc(x.i)}" alt=""></div><div class="cat1">${CAT1[x.s]}</div><h2 class="pn">${esc(x.n)}</h2>${x.g?`<span class="fl" style="min-height:0">${esc(x.g)}</span>`:''}${amp}<p class="ds">${esc(x.d)}</p></div><div class="sf"><div class="pr${r?'':' plain'}">${eur(x.p*(1-r/100))}${r?`<small>statt ${eur(x.p)}</small>`:'<small>im Bundle ab 10 % günstiger</small>'}</div><div class="ctl">${ctlHTML(h)}</div></div></div>`}
+ return `<div class="bd" data-close></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="${esc(x.n)}"><div class="grab" id="grab"><i></i></div><button class="x" data-close aria-label="Schließen">✕</button><div class="sb">${carHTML(x)}<div class="cat1">${CAT1[x.s]}</div><h2 class="pn">${esc(x.n)}</h2>${x.g?`<span class="fl" style="min-height:0">${esc(x.g)}</span>`:''}${amp}<p class="ds">${esc(x.d)}</p></div><div class="sf"><div class="pr${r?'':' plain'}">${eur(x.p*(1-r/100))}${r?`<small>statt ${eur(x.p)}</small>`:'<small>im Bundle ab 10 % günstiger</small>'}</div><div class="ctl">${ctlHTML(h)}</div></div></div>`}
 
-function howHTML(){return `<div class="bd" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="So funktioniert's"><div class="grab"><i></i></div><button class="x" data-close aria-label="Schließen">✕</button><div class="sb" style="padding-bottom:22px"><div class="pn" style="margin-top:6px">So funktioniert's</div><ol class="how3"><li><b>Mix bauen.</b> Ab dem 2. Produkt steigt dein Rabatt automatisch. Je größer der Mix, desto mehr sparst du.</li><li><b>Extras dazu.</b> Pack dir deinen Shaker oder weitere Add-Ons dazu. Du bestimmst, wie voll dein Bundle wird.</li><li><b>Zur Kasse.</b> Warenkorb checken und bis zu 30 % Rabatt sichern.</li></ol><div class="tiers">${TIERS.map(x=>`<div class="tier"><b>${x.r} %</b><span>${lbl(x)}</span></div>`).join('')}</div><span class="gift">+ Gratis-Shaker ab ${GIFT()}</span></div></div>`}
+function carHTML(x){const ims=(x.m&&x.m.length)?x.m:[x.i],n=ims.length;
+ return `<div class="car" style="--bg:${esc(bgOf(x))}">${S.p===3?mk('D','top:8px;left:8px'):''}<div class="carx" id="car" tabindex="0" role="region" aria-roledescription="Karussell" aria-label="Bilder von ${esc(x.n)}">${ims.map((u,i)=>`<div class="cs${i?' ph':''}" role="group" aria-roledescription="Bild" aria-label="${i+1} von ${n}"><img src="${esc(u)}" alt="${esc(x.n)}, Bild ${i+1} von ${n}" ${i?'loading="lazy"':''}></div>`).join('')}</div>${n>1?`<button class="cnav cp" data-cn="-1" aria-label="Vorheriges Bild">‹</button><button class="cnav cn" data-cn="1" aria-label="Nächstes Bild">›</button><div class="cdots">${ims.map((u,i)=>`<button data-cd="${i}" aria-label="Bild ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</div>`}
+function carSync(){const c=$('#car');if(!c)return;const i=Math.round(c.scrollLeft/c.clientWidth);document.querySelectorAll('.cdots button').forEach((b,k)=>b.setAttribute('aria-current',k===i))}
+function carGo(i){const c=$('#car');if(!c)return;const n=c.children.length;i=Math.max(0,Math.min(n-1,i));const x=i*c.clientWidth;c.scrollTo({left:x,behavior:'smooth'});
+ document.querySelectorAll('.cdots button').forEach((b,k)=>b.setAttribute('aria-current',k===i));setTimeout(()=>{if(Math.abs(c.scrollLeft-x)>2)c.scrollLeft=x},500)}
+function howHTML(){return `<div class="bd" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="So funktioniert's"><div class="grab"><i></i></div><button class="x" data-close aria-label="Schließen">✕</button><div class="sb" style="padding-bottom:22px"><div class="pn" style="margin-top:6px">So funktioniert's</div><ol class="how3"><li><b>Mix bauen.</b> Ab der 2. Dose steigt dein Rabatt automatisch. Je größer der Mix, desto mehr sparst du.</li><li><b>Extras dazu.</b> Pack dir deinen Shaker dazu. Du bestimmst, wie voll dein Bundle wird.</li><li><b>Zur Kasse.</b> Warenkorb checken und bis zu 30 % Rabatt sichern.</li></ol><div class="tiers">${TIERS.map(x=>`<div class="tier"><b>${x.r} %</b><span>${lbl(x)}</span></div>`).join('')}</div><p style="font-size:13px;color:#555;margin:10px 0 0">Shaker zählen nicht als Dose.</p></div></div>`}
 
 
 const K=()=>S.ds==='krass';
-const NK={
-2:{t:'Paket 2 · Seite · Designvorschlag Max',lead:'Gleiche Technik wie Clean. Ziel: auf einen Blick verstanden und mit einem Tipp gefüllt. Oben Bild und Treppe in Dosen, darunter Bild-Reiter, fertige Mixe, Filter und ein Vorschlag, wenn zur nächsten Stufe nur eine Dose fehlt.',items:[
- ['A','Kopf: ein Bild, drei Wörter','<p>Oben stehen nur noch drei Wörter: „Mix deine Drinks.“ Dazu die echten Sterne (★ 4,5 aus 233 Judge.me-Bewertungen der Sorten hier, Stand 03.12.) und rechts euer Bundle-Bild mit Dosen und Shaker. Das Bild zeigt sofort, worum es geht, ohne Satz.</p><p>Darunter schiebt sich ein weißes Blatt über das Bild. Darauf steht nur die Treppe. So trennen sich „Was ist das“ (schwarz) und „Wie spare ich“ (weiß) auf einen Blick.</p><p>Gezählt im schwarzen und weißen Kopf: 18 Wörter und Zahlen statt vorher 34. Nur 6 echte Wörter (Bewertungen, Mix, deine, Drinks, Gratis-Shaker, Dosen) statt 17.</p>'],
- ['C','Rabatt-Stufen in Dosen','<p>Wie bei HOLY zählt die Treppe Dosen, nicht Euro: 2 Dosen 10 %, 4 Dosen 15 %, 6 Dosen 20 %, 8 Dosen 25 %, 10 Dosen 30 %. Dosen kann jeder im Kopf zählen, Euro-Summen nicht. Die Leiste sagt dann „Noch 1 Dose bis 20 %“.</p><p>Über der Treppe nur „+ Gratis-Shaker“ (ab 2 Dosen, also ab der ersten Stufe). „Rabatt automatisch“ ist raus, das „?“ erklärt es.</p><p><b>Dafür muss Rebuy umgestellt werden:</b> Der Bundle Builder kann Stufen nach Stückzahl statt nach Warenwert (laut Rebuy-Hilfe, Bereich Discounting). Bitte prüfen, ob Shaker dabei nicht mitzählen. Mit „Ausprobieren → Stufen: Euro“ seht ihr die heutige Variante.</p>'],
- ['','Für wen wir es geprüft haben','<ul><li><b>Leon, 19, Stammkunde:</b> will schnell 3 bis 4 Lieblingssorten nachkaufen. Sieht sofort die Stufen, Filter führt zu seinen Sorten.</li><li><b>Mia, 24, kommt aus einer TikTok-Anzeige:</b> kennt die Marke nicht. Braucht Sterne und einen fertigen Mix, statt aus 26 Sorten zu wählen.</li><li><b>Tim, 28, rechnet:</b> will wissen, ab wann sich mehr lohnt. Kacheln und Leiste zeigen Betrag und was fehlt.</li><li><b>Sandra, 45, kauft für ihren Sohn:</b> kennt keine Sorten. „In den Mix“ mit Endpreis ist ihr Weg.</li><li><b>Kevin, 22, Anime-Fan:</b> sucht Naruto oder One Piece. Naruto-Mix und Lizenz-Filter.</li></ul><p>Alle fünf finden auf dem ersten Handy-Bildschirm etwas zum Antippen. Vorher war dort kein Produkt und kein Kauf-Knopf.</p>'],
-
- ['+1','Fertige Mixe','<p>Eigener Reiter neben Energy, Vitamin und Ghost (statt „Shaker“). So bleibt der Kopf frei und ruhig. Im Reiter: vier Mixe aus euren Produktdaten, Sauer-Mix (Ampel Sauer 4 oder 5), Naruto-Mix, Eistee-Mix und „Der Große“ (die 11 Energy-Sorten mit den meisten Bewertungen, 328,90 € → 30 %). Darunter alle 16 Shaker.</p><p>Ein Tipp auf „Mix übernehmen“ legt alles ins Bundle, danach ist alles frei änderbar. So kauft auch, wer keine Lust auf 26 Einzelentscheidungen hat.</p><p>Das ist unsere Idee, kein Vorbild aus der Recherche. Deshalb gehört sie in den Test (Nutzung des Reiters und der Mixe messen).</p>'],
- ['+5','Kategorien als Bild-Reiter','<p>Energy, Vitamin, Ghost und Mixe sind jetzt Kacheln mit Dosenbild statt grauer Textknöpfe. Der gewählte Reiter ist schwarz mit orangem Strich. So hebt sich die Kategorie klar vom Rest ab, und man sieht schon im ersten Bild echte Produkte.</p><p>Die Kacheln scrollen mit der Seite. Nur die Filter (Süß, Sauer, Lizenz) bleiben oben kleben, damit beim Stöbern nicht ein Drittel des Handys belegt ist.</p>'],
- ['+2','Filter','<p>Süß, Sauer und Fruchtig kommen aus der Geschmacksampel (Wert 4 oder 5), dazu die Lizenzen. Die Zahl im Knopf zeigt, wie viele Sorten übrig bleiben. 26 Energy-Sorten sind auf dem Handy sonst eine lange Liste.</p><p>Vorbild: G FUEL filtert nach Sweet, Sour und Fruity.</p>'],
- ['+3','Karten','<ul><li>Mini-Ampel direkt auf der Karte, ohne Antippen.</li><li>Sterne nur aus echten Judge.me-Bewertungen, erst ab 3 Bewertungen (Stand 03.12.).</li><li>Lizenz als Etikett. Kein „Bestseller“-Etikett, dafür fehlen Verkaufszahlen je Sorte.</li><li><b>Preis-Regel:</b> Name höchstens 2 Zeilen, Geschmack und Sterne haben feste Höhe. Preis und Knopf stehen immer unten. So steht der Preis auf allen Karten einer Reihe auf derselben Höhe (gemessen: 0 Pixel Abweichung).</li></ul>'],
- ['B','Leiste','<p>Schwarz mit orangem Fortschritt und orangem Knopf, wie die Knöpfe in unseren Mails. Der Status sagt, was fehlt: „Noch 1 Dose bis 15 %“, der Betrag steht dabei. Ab 50 € steht im Kopf „✓ Gratis-Shaker drin“, und die Bundle-Liste führt ihn als eigene Zeile.</p><p>Neue Stufe: kurze Meldung „15 % geschafft“ und ein Puls an der Leiste. Kein Konfetti, bei reduzierter Bewegung ganz aus.</p>'],
- ['+4','Lücken-Vorschlag','<p>Reicht eine einzige Dose bis zur nächsten Stufe, schlägt die Leiste genau eine vor, mit Plus-Knopf: die Sorte, deren Ampel am nächsten an deinem Mix liegt und die noch nicht im Bundle ist.</p><p>Schutzregel: Shaker schlagen wir bewusst nicht vor. Ein billiger Shaker kann die Stufe knacken und den Endpreis senken. Vorgeschlagen wird nur, was den Endpreis erhöht.</p>'],
- ['!','Dosen statt Euro: was sich ändert','<p>Heute verpasst man Stufen knapp: 5 Energy-Dosen kosten 149,50 €, 50 Cent unter 20 %. 10 Dosen kosten 299 €, 1 € unter 30 %. Mit Dosen-Stufen gibt es das nicht mehr.</p><ul><li>Gleich bleibt: 2, 4, 6, 8 Dosen (Energy und Vitamin) und alle vier fertigen Mixe.</li><li>Mehr Rabatt: 10 Dosen bekommen 30 % statt 25 % (10 Energy: 209,30 € statt 224,25 €), bei Vitamin auch 11 Dosen.</li><li>Weniger Rabatt: 7 Energy-Dosen bekommen 20 % statt 25 %. Shaker zählen nicht als Dose.</li></ul><p>Eure Entscheidung: Stufen auf Dosen umstellen oder bei Euro bleiben.</p>'],
- ['','So prüft ihr es','<ul><li>„Der Große“ übernehmen: 11 Dosen, 30 %.</li><li>Bundle leeren (Liste in der Leiste), 5 Energy-Dosen hinzufügen und auf den Vorschlag achten.</li><li>Filter Sauer antippen, dann eine Lizenz.</li></ul>'],
- ['','Aufwand und Test','<p>Schätzung: Clean 1 bis 2 Tage, Max 3 bis 4 Tage. Mixe und Vorschlag nutzen dieselben Rebuy-Funktionen zum Hinzufügen, die das Widget schon hat. Sie sind nicht offiziell dokumentiert, deshalb testen wir sie zuerst auf einem Vorschau-Theme.</p><p>Test: Clean gegen Max, je die Hälfte der Besuche, gewertet nach Gewinn pro Besuch und Bestellwert. Zum Vergleich: Eine Fallstudie der Agentur Swanky (DockATot, um 2022) meldet 55 % mehr Bestellwert durch einen Bundle Builder. Triple Whale warnt, dass Bundles die Kaufquote auch senken können. Beides sind Anbieter-Quellen, keine Vorhersage für Gamers Only.</p><p>Abbruch-Regel: Sinkt die Kaufquote mit Max um mehr als 10 % gegenüber Clean, ohne dass der Gewinn pro Besuch steigt, gehen wir zurück auf Clean.</p>']]},
-3:{t:'Paket 3 · Pop-up · Designvorschlag Max',lead:'Das Pop-up hilft beim Entscheiden und beim nächsten Griff.',items:[
- ['D','Euer Wunsch','Pop-up je Produkt mit Beschreibung und Geschmacksampel.'],
- ['D','Lösung Max','<ul><li>Großes Bild auf der Farbe der Sorte, Lizenz-Etikett, echte Sterne.</li><li>Ampel als Balken mit Zahl, in der Farbe der Sorte.</li><li>Schaltet diese Dose eine neue Stufe frei, steht es über dem Knopf: „Mit dieser Dose knackst du 15 %“.</li></ul>'],
- ['+5','Passt dazu','<p>Drei Sorten mit der ähnlichsten Ampel, je mit Plus-Knopf. Bei Shakern: Drinks derselben Lizenz. Gerechnet aus den Ampel-Werten, ohne Pflege von Hand.</p>'],
- ['','So prüft ihr es','<ul><li>Eine Sorte öffnen und über „Passt dazu“ zwei weitere dazulegen.</li><li>Mit 1 Dose im Bundle eine zweite öffnen: Der Hinweis zeigt 10 % und den Gratis-Shaker.</li></ul>']]},
-4:{t:'Paket 4 · Warenkorb · Designvorschlag Max',lead:'Gleiche Regeln wie bei Clean. Der Hinweis ist größer und nennt den Gratis-Shaker.',items:[
- ['F','Euer Wunsch','Hinweis auf den Bundle Builder im Warenkorb: V1 im Warenkorb, V2 am Rand, Übernahme per Klick.'],
- ['F','Lösung Max','<ul><li><b>V1</b>: schwarzer Kasten mit Welle, Ersparnis groß in Orange, dazu „+ Gratis-Shaker“, sobald 50 € erreicht sind. Mini-Bilder zeigen, welche Drinks mitkommen.</li><li>Unter 50 €: „Noch X € bis 10 % + Gratis-Shaker“ mit einem leeren Platz für die zweite Dose.</li><li><b>V2</b>: dasselbe kompakt am Rand, wegklickbar.</li></ul>'],
- ['','Feste Regeln','<ul><li>Liegt ein Rabattcode im Warenkorb, kommt kein Hinweis.</li><li>Nur für Bestandskunden, nach eurer Definition wie bei Clean.</li></ul>'],
- ['','So prüft ihr es','<ul><li>Oben Hinweis und Fall umschalten.</li><li>„Bundle Builder nutzen“ öffnet die Seite im Designvorschlag Max.</li></ul>']]}};
+const NK={};
 const LIC=[['naruto','Naruto'],['one-piece','One Piece'],['star-trek','Star Trek'],['dragon-ball-z','Dragon Ball Z'],['hatsune-miku','Hatsune Miku'],['tmnt','TMNT'],['teenage-mutant','TMNT'],['avatar','Avatar'],['aggretsuko','Aggretsuko'],['hello-kitty','Hello Kitty'],['kuromi','Kuromi'],['resident-evil','Resident Evil']];
 const licOf=x=>{const m=LIC.find(([k])=>x.h.includes(k));return m?m[1]:''};
 const TASTE=[['s','Süß',0],['u','Sauer',1],['f','Fruchtig',2]];
@@ -695,45 +758,68 @@ const COLS=[['MIX BAUEN','Ab dem <b>2. Produkt</b> steigt dein Rabatt automatisc
 function hotfix(){return `${chrome(0)}<img class="ban" src="banner.webp" alt="Der Treasure Vault: bis zu 30 % Rabatt"><div class="mc"><div class="mcs" id="mcs" tabindex="0" aria-label="So funktioniert der Vault">${COLS.slice(0,3).map(c=>`<div class="mcc"><div class="ico">${c[2]}</div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}</div><div class="mdots"><i></i><i></i><i></i></div>${mk('E','top:8px;right:12px')}</div><p class="rest">Die Spalte „Codes einlösen“ ist weg. Darunter bleibt alles wie heute.</p>`}
 
 
-const CASES={zwei:[['energy-drink-naruto-black-cassis-charge',1],['__v_cherry',1]],eins:[['energy-drink-naruto-black-cassis-charge',1]],code:[['energy-drink-naruto-black-cassis-charge',1],['__v_cherry',1]]};
+const CASES={zwei:[['energy-drink-naruto-black-cassis-charge',1],['__v_cherry',1]],eins:[['energy-drink-naruto-black-cassis-charge',1]],code:[['energy-drink-naruto-black-cassis-charge',1],['__v_cherry',1]],neu:[['energy-drink-naruto-black-cassis-charge',1],['__v_cherry',1]],deal:[['energy-drink-naruto-black-cassis-charge',2],['__v_cherry',2]]};
+const FALLT={zwei:'Bestandskunde, 2 Drinks',eins:'Bestandskunde, 1 Drink',code:'Rabattcode im Warenkorb',neu:'Eingeloggt, noch nie bestellt',deal:'Neukunden-Deal im Warenkorb'};
 function caseItems(){return CASES[S.fall].map(([h,q])=>[h==='__v_cherry'?(D.find(x=>x.s===1&&x.n==='Cherry Blast')||{}).h:h,q]).filter(([h])=>BY[h])}
 let KV1='',KV2='';
 function cartHTML(){KV1='';KV2='';const it=caseItems(),v=it.reduce((a,[h,q])=>a+BY[h].p*q,0),m=mPairs(it),code=S.fall==='code',r=rate(m),sv=v*r/100;
  const ship=Math.max(0,60-v),codeOff=code?v*.1:0;
- const hint=!code&&S.v!=='ohne';
- const msg=r?`Mit dem Bundle Builder sparst du <b>${eur(sv)}</b><small>Deine Drinks kommen mit. Mehr Drinks, mehr Rabatt, bis 30 %.</small>`:`Noch <b>${gap(TIERS[0],m)}</b> bis 10 % Rabatt im Bundle Builder<small>Plus Gratis-Shaker ab ${GIFT()}. Deine Drinks kommen mit.</small>`;
+ const isDeal=S.fall==='deal',hint=!code&&!isDeal&&S.fall!=='neu';
+ const msg=r?`Mit dem Bundle Builder sparst du <b>${eur(sv)}</b><small>Deine Drinks kommen mit. Mehr Drinks, mehr Rabatt, bis 30 %.</small>`:`Noch <b>${gap(TIERS[0],m)}</b> bis 10 % Rabatt im Bundle Builder<small>Mit einer zweiten Dose sparst du mindestens ${eur((v+26.9)*.1)}. Deine Drinks kommen mit.</small>`;
  if(K()){const ims=it.map(([h])=>`<img src="${esc(BY[h].i)}" alt="">`).join('')+(r?'':'<span>2. Dose</span>');
   const big=r?`−${eur(sv)}`:`Noch ${eur(50-v)}`,line=r?`Deine ${it.length===1?'Dose kommt':it.length+' Drinks kommen'} mit: <b>${eur(v-sv)}</b> statt ${eur(v)}. Mehr Drinks, mehr Rabatt, bis 30 %.`:`bis 10 % und Gratis-Shaker. Mit einer zweiten Dose bist du drin, deine Drinks kommen mit.`;
   KV1=hint&&S.v==='V1'?`<div class="kv1">${mk('F','top:-13px;right:12px')}<span class="kbig">${big}</span>${r?'<span class="kplus2">+ Gratis-Shaker</span>':''}<p>${line}</p><div class="kims">${ims}</div><button class="kgo" data-use>Bundle Builder nutzen</button></div>`:'';
   KV2=hint&&S.v==='V2'&&!S.v2x?`<div class="kv2" style="bottom:190px">${mk('F','top:-13px;left:-10px')}<button class="x" data-v2x aria-label="Hinweis schließen">✕</button><span class="kbig">${big}</span><p>${r?'+ Gratis-Shaker im Bundle Builder':'bis 10 % + Gratis-Shaker im Bundle Builder'}</p><button class="kgo" data-use>Bundle Builder nutzen</button></div>`:''}
- const v1=K()?KV1:hint&&S.v==='V1'?`<div class="v1">${mk('F','top:-13px;right:12px')}<div class="hh"><span class="chip">${r?'−'+r+' %':'10 %'}</span><p>${msg}</p></div><button class="go" data-use>Bundle Builder nutzen</button></div>`:'';
+ const v1=K()?KV1:hint?`<div class="v1">${mk('F','top:-13px;right:12px')}<div class="hh"><span class="chip">${r?'−'+eur(sv):'10 %'}</span><p>${msg}</p></div><button class="go o" data-use>Bundle Builder nutzen</button></div>`:'';
+ const why=code?'Kein Hinweis: Es liegt schon ein Code im Warenkorb.':isDeal?'Kein Hinweis: Der Neukunden-Deal liegt im Warenkorb.':S.fall==='neu'?'Kein Hinweis: Eingeloggt und noch nie bestellt. Für diesen Kunden gibt es den Neukunden-Deal.':'';
  const v2=K()?KV2:hint&&S.v==='V2'&&!S.v2x?`<div class="v2" style="bottom:190px">${mk('F','top:-13px;left:-10px')}<button class="x" data-v2x aria-label="Hinweis schließen">✕</button><p>${r?`${eur(sv)} sparen mit dem Bundle Builder`:`Noch ${eur(50-v)} bis 10 % im Bundle Builder`}</p><button class="go" data-use>Bundle Builder nutzen</button></div>`:'';
  return `<div class="cart" role="dialog" aria-label="Warenkorb"><div class="ch"><b>WARENKORB</b><button class="ic" aria-label="Schließen">✕</button></div><div class="cprog"><div class="ms"><span style="left:25%"><i></i>Kostenloser Versand</span><span style="left:75%"><i></i>Vitamin Drink Cherry Blast</span></div><div class="ctrack"><u style="width:${Math.min(100,v/250*100)}%"></u></div><p class="cmsg">${ship?`🚚 Nur noch ${eur(ship)} bis zum kostenlosen Versand! 📦`:'Kostenloser Versand ist drin!'}</p></div>
- <div class="cbody">${it.map(([h,q])=>`<div class="cl"><img src="${esc(BY[h].i)}" alt=""><div><b>${esc(CAT1[BY[h].s])} ${esc(BY[h].n)}</b><div class="qty"><button aria-label="Eins weniger">−</button><b>${q}</b><button aria-label="Eins mehr">+</button></div></div><div class="r">${eur(BY[h].p*q)}</div></div>`).join('')}${v1}${code?`<p class="rest" style="text-align:left;padding:14px 16px">${mk('F','position:static;display:inline-grid;margin-right:6px;vertical-align:middle')} Kein Hinweis: Es liegt schon ein Code im Warenkorb.</p>`:''}${S.v==='ohne'&&!code?'<p class="rest" style="text-align:left;padding:14px 16px">Vergleichsgruppe: Warenkorb wie heute, ohne Hinweis.</p>':''}</div>
- ${v2}<div class="cf"><div class="cc"><input aria-label="Rabattcode" placeholder="RABATTCODE" value="${code?'BEISPIEL10':''}"><button>Anwenden</button></div>${code?'<span class="code">✓ BEISPIEL10 aktiv · −10 % (Beispiel)</span>':''}<div class="gt"><span>Gesamt (${it.reduce((a,[,q])=>a+q,0)} Artikel)</span><span>${eur(v-codeOff)}</span></div><button class="kasse">Kasse</button></div></div>`}
+ <div class="cbody">${it.map(([h,q])=>`<div class="cl"><img src="${esc(BY[h].i)}" alt=""><div><b>${esc(CAT1[BY[h].s])} ${esc(BY[h].n)}</b><div class="qty"><button aria-label="Eins weniger">−</button><b>${q}</b><button aria-label="Eins mehr">+</button></div></div><div class="r">${eur(BY[h].p*q)}</div></div>`).join('')}${isDeal?`<div class="dline">${DEALTAG}<b>Neukunden-Deal</b><span>4 Tubs −50 %</span></div>`:''}${v1}${why?`<p class="rest" style="text-align:left;padding:14px 16px">${mk('F','position:static;display:inline-grid;margin-right:6px;vertical-align:middle')} ${why}</p>`:''}</div>
+ ${v2}<div class="cf"><div class="cc"><input aria-label="Rabattcode" placeholder="RABATTCODE" value="${code?'BEISPIEL10':''}"><button>Anwenden</button></div>${code?'<span class="code">✓ BEISPIEL10 aktiv · −10 % (Beispiel)</span>':''}<div class="gt"><span>Gesamt (${it.reduce((a,[,q])=>a+q,0)} Artikel)</span><span>${eur(v-codeOff-(isDeal?v/2:0))}</span></div><button class="kasse">Kasse</button></div></div>`}
+
+
+const DEALTAG='<span class="dtag">DEAL</span>';
+const tubs=n=>n===1?'Tub':'Tubs';
+const nkFlat=()=>Object.entries(S.b).flatMap(([h,q])=>Array(q).fill(h));
+function dealHow(){return `<div class="bd" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="So funktioniert's"><div class="grab"><i></i></div><button class="x" data-close aria-label="Schließen">✕</button><div class="sb" style="padding-bottom:22px"><div class="pn" style="margin-top:6px">So funktioniert's</div><ol class="how3"><li><b>4 Tubs wählen.</b> Energy, Vitamin oder Ghost, ganz wie du willst.</li><li><b>Shaker aussuchen.</b> Einer der drei Retro-Shaker ist geschenkt.</li><li><b>Zur Kasse.</b> Du zahlst nur 2 von 4 Tubs, der Rabatt steht sofort im Warenkorb.</li></ol><p style="font-size:13.5px;color:#444;margin:10px 0 0">Der Deal gilt einmal und nur für deine erste Bestellung.</p></div></div>`}
+function giftPick(){return `<div class="bd" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="Shaker aussuchen"><div class="grab"><i></i></div><button class="x" data-close aria-label="Schließen">✕</button><div class="sb" style="padding-bottom:18px"><div class="pn" style="margin-top:6px">Dein Gratis-Shaker</div><p style="margin:4px 0 12px;font-size:14px">Paket komplett. Such dir einen aus, er kostet 0 €.</p><div class="gpick">${GIFTS.filter(h=>BY[h]).map(h=>`<button data-gift="${h}" aria-pressed="${S.gift===h}"><span style="background:${esc(bgOf(BY[h]))}"><img src="${esc(BY[h].i)}" alt=""></span><b>${esc(BY[h].n)}</b><small>${S.gift===h?'✓ gewählt':'<s>'+eur(BY[h].p)+'</s> 0,00 €'}</small></button>`).join('')}</div></div></div>`}
+function dealPage(){const c=cnt(),fl=nkFlat(),v=sub();
+ const slots=[0,1,2,3].map(i=>fl[i]?`<span class="slot on" style="background-image:url(${esc(BY[fl[i]].i)});background-color:${esc(bgOf(BY[fl[i]]))}"></span>`:`<span class="slot">${i+1}</span>`).join('')+`<span class="slot gs${S.gift?' on':''}"${S.gift?` style="background-image:url(${esc(BY[S.gift].i)})"`:''}>${S.gift?'':'+'}<em>gratis</em></span>`;
+ const save=c===NKMAX?(S.gift?`Du sparst <b>${eur(v/2+BY[S.gift].p)}</b> inklusive Shaker`:`Du sparst <b>${eur(v/2)}</b>, dazu ein Shaker gratis`):`Beispiel: 4 Energy-Tubs + Shaker, du sparst <b>${eur(4*29.9/2+(BY[GIFTS[0]]?BY[GIFTS[0]].p:0))}</b>`;
+ const head=`<div class="head headA nkh">${mk('N','top:12px;right:12px')}<h1 class="h1">Neukunden-Deal</h1><p class="sub">4 Tubs wählen, nur 2 zahlen. Shaker geschenkt.</p><div class="slots" aria-label="${c} von 4 Tubs gewählt">${slots}</div><span class="gift">${save}</span><div class="rules">${mk('S1','position:static;flex:none')}<span>✓ Einmal pro Bestellung</span><span>✓ Für deine erste Bestellung</span></div><button class="how" data-how>So funktioniert's</button></div>`;
+ if(S.kunde==='bestand')return `${chrome(0)}${head}<div class="lock">${mk('S2','top:-12px;right:12px')}<h2>Schön, dass du wieder da bist</h2><p>Der Neukunden-Deal gilt für die erste Bestellung, und du hast schon bei uns bestellt.</p><p>Für dich gibt's den <b>Bundle Builder</b>: je mehr Dosen, desto mehr Rabatt, bis 30 %. Bei 4 Dosen sparst du zum Beispiel ${eur(4*29.9*.15)}.</p><button class="go o" data-p="2">Zum Bundle Builder</button></div>`;
+ if(S.nks==='locked')return `${chrome(1)}${head}<div class="lock">${mk('S1','top:-12px;right:12px')}<h2>Dein Deal liegt schon im Warenkorb</h2><p>Der Neukunden-Deal geht einmal pro Bestellung. Ein zweites Paket ist nicht möglich.</p><p>Lust auf mehr Drinks? Im Bundle Builder gibt's bis 30 % Rabatt.</p><button class="go o" data-nkcart>Zum Warenkorb</button><button class="go ghost" data-p="2">Zum Bundle Builder</button></div>`;
+ const cat=Math.min(S.cat,2);
+ return `${chrome(0)}${head}${catsHTML(3,cat)}<div class="grid" style="position:relative">${mk('G','top:4px;left:4px')}${D.filter(x=>x.s===cat).map(card).join('')}</div>`}
+function dealBar(){const c=cnt(),v=sub(),full=c===NKMAX;
+ if(S.kunde==='bestand'||S.nks==='locked')return `<div class="bar" id="bar"><div class="b1"><span>${S.kunde==='bestand'?'Neukunden-Deal: nur für die erste Bestellung':'Neukunden-Deal: einmal pro Bestellung'}</span></div></div>`;
+ const st=c?full?(S.gift?'Paket komplett: 50 % + Shaker':'Paket komplett. Jetzt Shaker aussuchen'):`Noch ${NKMAX-c} ${tubs(NKMAX-c)} bis 50 % + Shaker`:'Wähle 4 Tubs: du zahlst nur 2';
+ const tot=`<div class="tot"><b>${eur(full?v/2:v)}</b>${full?`<s>${eur(v)}</s>`:''}</div>`;
+ const btn=full&&!S.gift?`<button class="go" data-giftopen>Shaker wählen</button>`:`<button class="go" ${full?'':'disabled'} data-checkout><span class="lg">In den </span>Warenkorb</button>`;
+ return `<div class="bar" id="bar">${mk('B','top:-13px;left:12px')}<div class="b1"><span>${st}</span>${full?`<span class="sv">Du sparst ${eur(v/2)}</span>`:''}</div><div class="lineB l4"><u style="width:${c/NKMAX*100}%"></u>${[1,2,3,4].map(i=>`<i class="${c>=i?'on':''}" style="left:${i*25-2}%"><b>${i===4?'50 %':i}</b></i>`).join('')}</div><div class="b3">${thumbsHTML(Object.entries(S.b))}${tot}${btn}</div></div>`}
+function dealCart(){const it=Object.entries(S.b),v=sub(),g=S.gift&&BY[S.gift],gast=S.kunde==='gast',k=S.nks==='kasse';
+ const lines=it.map(([h,q])=>`<div class="cl"><img src="${esc(BY[h].i)}" alt=""><div><b>${esc(CAT1[BY[h].s])} ${esc(BY[h].n)}</b><small class="dl">${k&&gast?'Deal entfernt':DEALTAG+' Neukunden-Deal'} · ${q}×</small></div><div class="r">${k&&gast?eur(BY[h].p*q):`${eur(BY[h].p*q/2)}<br><s>${eur(BY[h].p*q)}</s>`}</div></div>`).join('')+(g?`<div class="cl"><img src="${esc(g.i)}" alt=""><div><b>${esc(g.n)}</b><small class="dl">${k&&gast?'nicht mehr gratis':DEALTAG+' Geschenk'}</small></div><div class="r">${k&&gast?eur(g.p):`0,00€<br><s>${eur(g.p)}</s>`}</div></div>`:'');
+ if(k){const blocked=gast;return `<div class="cart" role="dialog" aria-label="Kasse"><div class="ch"><b>KASSE</b><button class="ic" data-nkback aria-label="Zurück">✕</button></div><div class="cbody"><div class="ko"><label>E-Mail</label><div class="kin">${gast?'max.mustermann@beispiel.de':'neu.bei.uns@beispiel.de'}</div></div>${blocked?`<div class="kmsg bad">${mk('S2','top:-12px;right:12px')}<b>Der Neukunden-Deal gilt nur für die erste Bestellung.</b><p>Mit dieser E-Mail wurde schon bestellt. Deshalb ist der 50-%-Rabatt entfernt, der Shaker kostet wieder ${eur(g?g.p:0)}.</p><p>Tipp: Im Bundle Builder sparst du bei 4 Dosen 15 %.</p><button class="go o" data-p="2">Zum Bundle Builder</button></div>`:`<div class="kmsg ok">${mk('S2','top:-12px;right:12px')}<b>✓ Neukunden-Deal aktiv</b><p>Diese E-Mail hat noch nie bestellt. Der Rabatt bleibt.</p></div>`}${lines}</div><div class="cf"><div class="gt"><span>Gesamt</span><span>${eur(blocked?v+(g?g.p:0):v/2)}</span></div><button class="kasse" disabled>Jetzt bezahlen (Skizze)</button></div></div>`}
+ return `<div class="cart" role="dialog" aria-label="Warenkorb"><div class="ch"><b>WARENKORB</b><button class="ic" data-nkback aria-label="Schließen">✕</button></div><div class="cbody">${lines}<div class="dsum">${mk('S1','top:-12px;right:12px')}<span>Neukunden-Deal: 4 Tubs + Shaker</span><b>−${eur(v/2+(g?g.p:0))}</b><small>Einmal pro Bestellung. Ein zweites Paket ist gesperrt.</small></div></div><div class="cf"><div class="gt"><span>Gesamt (${cnt()+(g?1:0)} Artikel)</span><span>${eur(v/2)}</span></div><button class="kasse" data-kasse>Zur Kasse</button><button class="back2" data-nkback>Zurück zum Deal</button></div></div>`}
 
 
 
-const STEP={1:'Hotfix',2:'Seite',3:'Pop-up',4:'Warenkorb'};
+const STEP={1:'Hotfix',2:'Seite',3:'Pop-up',4:'Warenkorb',5:'Neukunden-Deal'};
 const SH={
-1:{c:['Der Satz „Codes und Aktion gelten zusätzlich“ fliegt raus.','Sonst bleibt die Seite wie heute.','Ein paar Minuten Arbeit, mit einem Klick rückgängig.']},
-2:{c:['Neuer Name: Bundle Builder.','Kompakter Kopf: Produkte schon im ersten Bild.','Flache Leiste, die Seite bleibt beim Aufklappen scrollbar.'],
-   m:['Oben nur Bild, „Mix deine Drinks.“ und eine Treppe in Dosen: 2 Dosen 10 % bis 10 Dosen 30 %.','Kategorien als Bild-Reiter, Mixe als eigener Reiter, Preis auf jeder Karte gleich hoch.','Die Leiste schlägt die Dose vor, die zur nächsten Stufe fehlt.'],
-   am:'Rabatt-Stufen in Dosen zählen (2/4/6/8/10) statt in Euro? Dann verpasst niemand mehr eine Stufe um 50 Cent. Rebuy kann das.'},
-3:{c:['Tippen auf eine Sorte öffnet ein Fenster.','Darin Beschreibung und Geschmacksampel.','Direkt aus dem Fenster hinzufügen.'],
-   m:['Großes Fenster mit Ampel als Balken und echten Sternen.','„Passt dazu“: drei Sorten mit ähnlicher Ampel.','Zeigt, wenn diese Dose die nächste Rabattstufe knackt.']},
-4:{c:['Im Warenkorb: „So viel sparst du im Bundle Builder“.','Ein Klick nimmt die Drinks mit, der Rabatt steht sofort da.','Liegt ein Rabattcode im Warenkorb, kommt kein Hinweis.'],
-   m:['Großer schwarzer Hinweis mit Ersparnis und Gratis-Shaker.','Ein Klick nimmt die Drinks mit, der Rabatt steht sofort da.','Liegt ein Rabattcode im Warenkorb, kommt kein Hinweis.'],
-   a:'Wer zählt als Bestandskunde? Unser Vorschlag: eingeloggt und schon einmal bestellt, ohne Neukunden-Deal.'}};
+1:{c:['Der Satz „Codes gehen zusätzlich, dein Vault-Rabatt bleibt“ fliegt raus.','Er steht heute (14.12.) noch live und stimmt nicht mehr.','Ein paar Minuten Arbeit, mit einem Klick rückgängig.'],a:'Wollt ihr den Hotfix schon jetzt, getrennt vom Rest? Dann reicht ein „Passt so“.'},
+2:{c:['Eure Wahl: Clean, Stufen in Dosen, Kopf A, Leiste B.','Tubs auf ihrer Farbe, Reiter in vier Farben.','Leiste: × an jedem Produkt, Bundle aufklappbar. Gratis-Shaker raus.']},
+3:{c:['Bilder als Karussell: Listenbild, dann echte Fotos ohne Deko.','Wischen, Pfeile oder Punkte.','Darunter Ampel, Beschreibung, Hinzufügen wie gehabt.']},
+4:{c:['Nur noch V1, Ersparnis in Euro groß.','Knopf in Orange, kein Gratis-Shaker.','Bestandskunde: schon einmal bestellt, auch per Neukunden-Deal.']},
+5:{c:['Gleiches Design wie der Bundle Builder.','Genau 4 Tubs, ein Paket pro Bestellung.','Wer schon bestellt hat, bekommt den Deal nicht, auf der Seite oder an der Kasse.']}};
 const g=(lab,key,opts,cls='')=>`${lab?`<span class="lab ${cls}">${lab}</span>`:''}<div class="seg ${cls}">${opts.map(([v,t])=>`<button data-k="${key}" data-v="${v}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div>`;
 function syncPressed(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',S[b.dataset.k]===b.dataset.v))}
 function setTop(){
  document.querySelectorAll('[data-p]').forEach(b=>{const p=+b.dataset.p;if(!b.closest('.steps'))return;b.setAttribute('aria-selected',p===S.p);b.classList.toggle('ok',S.fb[p].s==='ja');b.classList.toggle('chg',S.fb[p].s==='aendern');b.querySelector('i').textContent=S.fb[p].s==='ja'?'✓':S.fb[p].s==='aendern'?'✎':p});
- $('#cntOk').textContent=Object.values(S.fb).filter(x=>x.s).length+'/4';
+ $('#cntOk').textContent=Object.values(S.fb).filter(x=>x.s).length+'/'+NSTEP;
  document.body.classList.toggle('desk',S.d==='desk');
  let h=`<button class="nbtn" id="nb" aria-expanded="false">Freigabe</button>`+g('Ansicht','m',[['vor','<span class="lw">Vorher</span><span class="sw">Alt</span>'],['nach','<span class="lw">Nachher</span><span class="sw">Neu</span>']],S.m==='nach'&&S.p===4&&S.p4==='builder'?'vw':'');
- if(S.m==='nach'&&S.p>1)h+='<span class="gap"></span>'+g('Design','ds',[['klar','Clean'],['krass','Max']]);
  if(S.m==='nach'&&S.p===4&&S.p4==='builder')h+=`<button class="back" data-again><span class="lw">↺ Zurück zum Warenkorb</span><span class="mw">↺ Zurück</span></button>`;
+ h+=`<button class="neu" data-whatsnew>✓ <span class="lw">Euer Feedback umgesetzt</span><span class="sw">Feedback</span></button>`;
  h+='<span class="sp"></span>'+g('Gerät','d',[['phone','Handy'],['desk','Desktop']],'dvl');
  $('#ctlRow').innerHTML=h;
  $('#nb').setAttribute('aria-expanded',$('#notes').classList.contains('open'));
@@ -741,34 +827,39 @@ function setTop(){
  requestAnimationFrame(()=>document.documentElement.style.setProperty('--topH',$('.top').offsetHeight+'px'));
 }
 function tryHTML(){if(S.m!=='nach')return '';const r=(l,key,o)=>`<div class="tr"><span>${l}</span>${g('',key,o)}</div>`;
- const un=r('Stufen','unit',[['d','Dosen'],['e','Euro']]);
- if(!K()&&S.p===2)return `<div class="try"><h3>Ausprobieren</h3>${un}${r('Kopf','head',[['A','A · Stufen'],['B','B · Schritte']])}${r('Leiste','bar',[['A','A · kompakt'],['B','B · Linie']])}</div>`;
- if(S.p===2)return `<div class="try"><h3>Ausprobieren</h3>${un}</div>`;
- if(S.p===4&&S.p4==='cart')return `<div class="try"><h3>Ausprobieren</h3>${r('Hinweis','v',[['V1','V1 im Korb'],['V2','V2 am Rand'],['ohne','ohne']])}${r('Fall','fall',[['zwei','2 Drinks'],['eins','1 Drink'],['code','mit Code']])}</div>`;
+ if(S.p===4&&S.p4==='cart')return `<div class="try"><h3>Ausprobieren</h3>${r('Fall','fall',[['zwei','Bestandskunde, 2 Drinks'],['eins','Bestandskunde, 1 Drink'],['code','mit Rabattcode'],['neu','eingeloggt, nie bestellt'],['deal','mit Neukunden-Deal']])}</div>`;
+ if(S.p===5)return `<div class="try"><h3>Ausprobieren</h3>${r('Kunde','kunde',[['neu','Neukunde'],['bestand','schon bestellt, eingeloggt'],['gast','schon bestellt, Gast']])}<button class="rs" data-nkreset>↺ Deal neu starten</button></div>`;
  return ''}
-function notes(){const n=(K()&&S.m==='nach'&&NK[S.p])||N[S.p],sh=SH[S.p],mx=K()&&S.p>1,f=S.fb[S.p];
- const pts=(mx&&sh.m)||sh.c,ask=(mx&&sh.am)||sh.a;
- $('#notes').innerHTML=`<button class="ic closeN" id="cn" aria-label="Schließen">✕</button><p class="kick">Schritt ${S.p} von 4${S.p>1?' · Design '+(K()?'Max':'Clean'):''}${S.m==='vor'?' · Vorher':''}</p><h2>${STEP[S.p]}</h2>
- <ul class="pts">${pts.map(t=>`<li>${t}</li>`).join('')}</ul>${ask?`<div class="ask"><b>Eure Entscheidung</b>${ask}</div>`:''}${tryHTML()}
+function kaiHTML(){const k=KAI[S.p];if(!k)return '';const rows=Array.isArray(k[0])?k:[k];
+ return `<div class="kai"><b>Euer Feedback vom 08.12.</b><ul>${rows.map(([q,a])=>`<li><span>${esc(q)}</span><em>${S.p===1?'○':'✓'} ${esc(a)}</em></li>`).join('')}</ul></div>`}
+function notes(){const n=N[S.p],sh=SH[S.p],f=S.fb[S.p];
+ $('#notes').innerHTML=`<button class="ic closeN" id="cn" aria-label="Schließen">✕</button><p class="kick">Runde 2 · Schritt ${S.p} von ${NSTEP}${S.m==='vor'?' · Vorher':''}</p><h2>${STEP[S.p]}</h2>
+ <ul class="pts">${sh.c.map(t=>`<li>${t}</li>`).join('')}</ul>${kaiHTML()}${sh.a?`<div class="ask"><b>Eure Entscheidung</b>${sh.a}</div>`:''}${tryHTML()}
  <details class="more" id="more"><summary>Alle Details und Begründung</summary>${n.items.map(([l,t,b])=>`<div class="it" ${l?`data-it="${l}"`:''}><h3>${l?`<span class="pill">${l}</span>`:''}${t}</h3>${b.startsWith('<')?b:`<p>${b}</p>`}</div>`).join('')}</details>
  <div class="frei"><h4>Eure Freigabe für Schritt ${S.p}</h4><div class="okrow"><button data-ok="ja" aria-pressed="${f.s==='ja'}">✓ Passt so</button><button data-ok="aendern" aria-pressed="${f.s==='aendern'}">✎ Bitte ändern</button></div>
  <label for="anm">Anmerkung</label><textarea id="anm" placeholder="${f.s==='aendern'?'Was soll anders sein?':'Optional'}">${esc(f.t)}</textarea>
- ${S.p<4?`<button class="next" data-p="${S.p+1}">Weiter zu Schritt ${S.p+1}: ${STEP[S.p+1]} →</button>`:'<button class="next" data-send>Feedback senden →</button>'}</div>`;
+ ${S.p<NSTEP?`<button class="next" data-p="${S.p+1}">Weiter zu Schritt ${S.p+1}: ${STEP[S.p+1]} →</button>`:'<button class="next" data-send>Feedback senden →</button>'}</div>`;
 }
+const PS=()=>Array.from({length:NSTEP},(_,i)=>i+1);
 function fbText(){const st=x=>x.s==='ja'?'✓ passt':x.s==='aendern'?'✎ bitte ändern':'offen';
- return `Feedback Bundle Builder\nDesign: ${S.dz||'noch offen'}\n`+[1,2,3,4].map(p=>`${p} ${STEP[p]}: ${st(S.fb[p])}${S.fb[p].t.trim()?' · '+S.fb[p].t.trim():''}`).join('\n')}
+ return `Feedback Bundle Builder Runde 2\n`+PS().map(p=>`${p} ${STEP[p]}: ${st(S.fb[p])}${S.fb[p].t.trim()?' · '+S.fb[p].t.trim():''}`).join('\n')}
 function modal(){const m=$('#mdl'),n=Object.values(S.fb).filter(x=>x.s).length;
- m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-label="Feedback senden"><button class="ic x" data-mclose aria-label="Schließen">✕</button><h2>Euer Feedback</h2><p class="lead">${n} von 4 Schritten beantwortet. Ein Klick kopiert alles für Slack.</p>
- <h4 style="margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#5c5873">Welcher Designvorschlag?</h4><div class="dsel">${['Clean','Max','Mischung'].map(d=>`<button data-dz="${d}" aria-pressed="${S.dz===d}">${d}</button>`).join('')}</div>
- <ul class="sum">${[1,2,3,4].map(p=>{const f=S.fb[p];return `<li class="${f.s==='ja'?'ok':f.s==='aendern'?'chg':''}"><i>${f.s==='ja'?'✓':f.s==='aendern'?'✎':p}</i><span><b>${STEP[p]}</b><small>${f.t.trim()?esc(f.t.trim()):'Keine Anmerkung'}</small></span>${f.s?`<em>${f.s==='ja'?'Passt':'Ändern'}</em>`:`<button data-p="${p}" data-mclose>ansehen</button>`}</li>`}).join('')}</ul>
+ m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-label="Feedback senden"><button class="ic x" data-mclose aria-label="Schließen">✕</button><h2>Euer Feedback</h2><p class="lead">${n} von ${NSTEP} Schritten beantwortet. Ein Klick kopiert alles für Slack.</p>
+ <ul class="sum">${PS().map(p=>{const f=S.fb[p];return `<li class="${f.s==='ja'?'ok':f.s==='aendern'?'chg':''}"><i>${f.s==='ja'?'✓':f.s==='aendern'?'✎':p}</i><span><b>${STEP[p]}</b><small>${f.t.trim()?esc(f.t.trim()):'Keine Anmerkung'}</small></span>${f.s?`<em>${f.s==='ja'?'Passt':'Ändern'}</em>`:`<button data-p="${p}" data-mclose>ansehen</button>`}</li>`}).join('')}</ul>
  <button class="cta" id="cp">Text für Slack kopieren</button> <p class="ok" id="cpok" role="status"></p><pre id="cpt" style="display:none;white-space:pre-wrap;font-size:13px;margin:8px 0 0;background:#f6f5fa;padding:10px;border-radius:10px"></pre></div>`;
+ m.hidden=false;m.querySelector('.x').focus()}
+function whatsNew(){const m=$('#mdl');
+ m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-label="Runde 2"><button class="ic x" data-mclose aria-label="Schließen">✕</button><h2>Runde 2: euer Feedback</h2><p class="lead">Alle Wünsche aus eurem Feedback vom 08.12. sind umgesetzt. Offen ist nur eure Entscheidung zum Hotfix. Ein Tipp auf eine Zeile öffnet die Stelle.</p>
+ <ul class="sum wn">${PS().flatMap(p=>{const k=KAI[p];const rows=Array.isArray(k[0])?k:[k];return rows.map(([q,a])=>`<li class="${p===1?'':'ok'}"><i>${p===1?'?':'✓'}</i><span><b>${esc(q)}</b><small>${esc(a)}</small></span><button data-p="${p}" data-mclose>Schritt ${p}</button></li>`)}).join('')}</ul>
+ <p class="lead" style="margin-top:12px">Neu dazu: die Beyblade-Sorten (Energy und Vitamin) und die Laufleiste mit „Versand ab 60 €“ wie live.</p><button class="cta" data-mclose>Los geht's</button></div>`;
  m.hidden=false;m.querySelector('.x').focus()}
 let sc={};
 function screen(){
- const vp=$('#vp'),ov=$('#ov');S.list=false;S.sheet=null;$('#scr').classList.toggle('K',K()&&S.m==='nach');
+ const vp=$('#vp'),ov=$('#ov');S.list=false;S.sheet=null;$('#scr').classList.toggle('K',false);
  if(S.m==='vor'){vp.innerHTML=`<div class="vh">${VOR[S.p].map(([f,c])=>`<figure><figcaption>${esc(c)}</figcaption><img src="vorher/${f}.webp" alt="${esc(c)}"></figure>`).join('')}</div>`;ov.innerHTML='';vp.style.setProperty('--barH','0px');vp.scrollTop=0;return}
  if(S.p===1){vp.innerHTML=hotfix();ov.innerHTML='';vp.style.setProperty('--barH','0px');vp.scrollTop=0;return}
  if(S.p===4&&S.p4==='cart'){vp.innerHTML=`<div class="page0">${builder()}</div>`;ov.innerHTML=cartHTML();fillTiers();vp.style.setProperty('--barH','0px');return}
+ if(S.p===5&&(S.nks==='cart'||S.nks==='kasse')){vp.innerHTML=`<div class="page0">${builder()}</div>`;ov.innerHTML=dealCart();vp.style.setProperty('--barH','0px');return}
  vp.innerHTML=builder();fillTiers();overlay();
 }
 function fillTiers(){const t=$('#tiers');if(t)t.innerHTML=tiersHTML();const k=$('#ktr');if(k)k.innerHTML=treppeHTML();const g=$('#kgift');if(g)g.innerHTML=giftHTML()}
@@ -776,10 +867,10 @@ let shown=null;
 function overlay(keepSheet){
  const ov=$('#ov'),ae=document.activeElement,fk=ae&&ae.closest&&ae.closest('#ov')?['inc','dec','open','list','close'].map(k=>ae.dataset[k]!==undefined?`[data-${k}="${ae.dataset[k]}"]`:'').find(Boolean):null,inSheet=ae&&ae.closest&&!!ae.closest('.sheet');
  const chatB=`<button class="chat" id="chat" aria-label="Chat">${I.chat}</button>`;
- ov.innerHTML=barHTML()+(S.list?listHTML():'')+chatB+(S.sheet?(S.sheet==='how'?howHTML():sheetHTML(S.sheet)):'')+(toastT?`<div class="toast">${toastT}</div>`:'');
+ ov.innerHTML=barHTML()+(S.list?listHTML():'')+chatB+(S.sheet?(S.sheet==='how'?(S.p===5?dealHow():howHTML()):S.sheet==='gift'?giftPick():sheetHTML(S.sheet)):'')+(toastT?`<div class="toast">${toastT}</div>`:'');
  const bh=$('#bar').offsetHeight;$('#vp').style.setProperty('--barH',bh+'px');$('#chat').style.bottom=(bh+12)+'px';$('#chat').hidden=S.list;const ts=document.querySelector('.toast');if(ts)ts.style.bottom=(bh+12)+'px';
  const l=$('#list');if(l)l.style.bottom=bh+'px';
- if(S.sheet&&S.sheet!=='how')drag();
+ if(S.sheet&&S.sheet!=='how'&&S.sheet!=='gift')drag();const cr=$('#car');if(cr)cr.addEventListener('scroll',()=>{clearTimeout(cr._t);cr._t=setTimeout(carSync,60)});
  if(S.sheet&&S.sheet===shown)ov.querySelectorAll('.sheet,.bd').forEach(e=>e.style.animation='none');shown=S.sheet;
  if(fk){const n=ov.querySelector((inSheet?'.sheet ':'')+fk)||ov.querySelector(fk);if(n)n.focus({preventScroll:true})}
  if(lvl){const b=$('#bar');b.classList.add('lvl');lvl=false}
@@ -788,11 +879,15 @@ function overlay(keepSheet){
 let toastT='',toastTm;
 function toast(t){toastT=t;clearTimeout(toastTm);toastTm=setTimeout(()=>{toastT='';const e=document.querySelector('.toast');if(e)e.remove()},3200)}
 function refresh(){
+ if(S.p===5){const vp=$('#vp'),st=vp.scrollTop;vp.innerHTML=builder();vp.scrollTop=st;overlay();return}
  document.querySelectorAll('[data-card]').forEach(c=>{const h=c.dataset.card;c.querySelector('.ctl').innerHTML=ctlHTML(h);c.querySelector('.prw').innerHTML=priceHTML(BY[h])});
  fillTiers();overlay();}
 let lvl=false;
 function unlock(r0){const v=sub(),m=MV(),r=rate(m);if(K()&&r>r0){lvl=true;toast(`${r} % geschafft${r0?'':' + Gratis-Shaker'}. Du sparst jetzt ${eur(v*r/100)}.`)}}
-function change(h,d){const q=S.b[h]||0,r0=rate(MV());if(d>0&&cnt()>=MAX){toast('Mehr als 20 Produkte passen nicht ins Bundle.');refresh();return}
+function change(h,d){const q=S.b[h]||0,r0=rate(MV());
+ if(S.p===5){if(d>0&&cnt()>=NKMAX){toast('Paket voll: Der Deal hat genau 4 Tubs.');refresh();return}const n=q+d;if(n<=0)delete S.b[h];else S.b[h]=n;if(d>0&&!q)lastAdd=h;if(cnt()<NKMAX)S.gift='';
+  if(cnt()===NKMAX&&!S.gift){refresh();openSheet('gift');return}refresh();return}
+ if(d>0&&cnt()>=MAX){toast('Mehr als 20 Produkte passen nicht ins Bundle.');refresh();return}
  const n=q+d;if(n<=0)delete S.b[h];else S.b[h]=n;if(d>0&&!q)lastAdd=h;unlock(r0);refresh()}
 function openSheet(k){S.sheet=k;try{history.pushState({s:1},'')}catch(e){}overlay();const x=document.querySelector('.sheet .x');if(x)x.focus({preventScroll:true})}
 function closeSheet(fromPop){if(!S.sheet)return;S.sheet=null;overlay();if(!fromPop){try{if(history.state&&history.state.s)history.back()}catch(e){}}}
@@ -800,12 +895,13 @@ function drag(){const g=$('#grab'),sh=$('#sheet'),pi=$('#pim');let y0=null,dy=0;
  const down=e=>{y0=e.clientY;dy=0;sh.style.transition='none';e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId)};
  const mv=e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${dy}px)`};
  const up=()=>{if(y0===null)return;y0=null;sh.style.transition='transform .2s';if(dy>90)closeSheet();else sh.style.transform=''};
- [g,pi].forEach(el=>{if(!el)return;el.addEventListener('pointerdown',down);el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});}
+ [g].forEach(el=>{if(!el)return;el.addEventListener('pointerdown',down);el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});}
 function openNote(l){const nt=$('#notes');nt.classList.add('open');$('#nb').setAttribute('aria-expanded','true');const md=$('#more');if(md)md.open=true;const it=nt.querySelector(`[data-it="${l}"]`);if(it){it.scrollIntoView({block:'start',behavior:'smooth'});it.classList.remove('flash');void it.offsetWidth;it.classList.add('flash')}}
-function go(p,m){S.p=p;if(m)S.m=m;S.p4='cart';S.v2x=false;toastT='';if(p===3&&!Object.keys(S.b).length){}
- try{history.replaceState(null,'','#paket-'+p+(K()?'-max':''))}catch(e){}
+function go(p,m){const from=S.p;S.p=p;if(m)S.m=m;S.p4='cart';S.v2x=false;toastT='';
+ if((from===5)!==(p===5)){S.b={};S.gift='';S.nks='page';S.cat=0}
+ try{history.replaceState(null,'','#paket-'+p)}catch(e){}
  setTop();notes();screen();$('#vp').scrollTop=0;
- if(p===3&&S.m==='nach')setTimeout(()=>{if(S.p===3&&!S.sheet)openSheet(D[0].h)},450)}
+ if(p===3&&S.m==='nach')setTimeout(()=>{if(S.p===3&&!S.sheet)openSheet(BY['energy-drink-one-piece-acai-punch']?'energy-drink-one-piece-acai-punch':D[0].h)},450)}
 
 
 document.addEventListener('click',e=>{const t=e.target.closest('button,[data-close]');if(!t)return;const d=t.dataset;
@@ -818,6 +914,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-clo
  if(d.k==='m'){S.m=d.v;go(S.p);return}
  if(d.k==='unit'){S.unit=d.v;syncPressed();const st=$('#vp').scrollTop;screen();overlay();$('#vp').scrollTop=st;return}
  if(d.k==='ds'){S.ds=d.v;S.f='';S.list=false;go(S.p);return}
+ if(d.k==='kunde'){S.kunde=d.v;S.nks='page';S.b={};S.gift='';syncPressed();screen();return}
  if(d.k){S[d.k]=d.v;if(d.k==='v'||d.k==='fall')S.v2x=false;setTop();syncPressed();if(d.k==='head'){const st=$('#vp').scrollTop;screen();$('#vp').scrollTop=st}else if(d.k==='bar')overlay();else screen();return}
  if(d.mk){openNote(d.mk);return}
  if(d.inc){change(d.inc,1);return}if(d.dec){change(d.dec,-1);return}
@@ -830,6 +927,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-clo
  if(d.cat){S.cat=+d.cat;S.f='';const vp=$('#vp'),cats=vp.querySelector('.ktwrap,.kstick,.cats'),ct=cats?cats.getBoundingClientRect().top-vp.getBoundingClientRect().top+vp.scrollTop:0,st=Math.min(vp.scrollTop,Math.max(0,ct-58));screen();vp.scrollTop=st;return}
  if(d.f!==undefined){S.f=d.f;const vp=$('#vp'),cats=vp.querySelector('.kstick'),st=Math.min(vp.scrollTop,cats?cats.offsetTop-58:0);screen();vp.scrollTop=st;const b=vp.querySelector(`[data-f="${d.f}"]`);if(b)b.focus({preventScroll:true});return}
  if(d.mix!==undefined){const m=MX[+d.mix],r0=rate(MV()),add=m.it.length;if(cnt()+add>MAX){toast(`Passt nicht mehr: höchstens ${MAX} Produkte im Bundle.`);overlay();return}m.it.forEach(x=>S.b[x.h]=(S.b[x.h]||0)+1);lastAdd=m.it[0].h;refresh();const r=rate(MV());if(r>r0)lvl=true;toast(`${m.n} ist drin: ${add} Produkte${r?' · '+r+'&nbsp;% Rabatt':''}.`);overlay();return}
+ if(d.cn){const c=$('#car');if(c)carGo(Math.round(c.scrollLeft/c.clientWidth)+(+d.cn));return}
+ if(d.cd){carGo(+d.cd);return}
+ if(d.gift){S.gift=d.gift;closeSheet();refresh();toast(BY[d.gift].n+' ist dein Gratis-Shaker.');return}
+ if(d.giftopen!==undefined){openSheet('gift');return}
+ if(d.whatsnew!==undefined){whatsNew();return}
+ if(d.nkreset!==undefined){S.b={};S.gift='';S.nks='page';S.kunde='neu';syncPressed();setTop();notes();screen();return}
+ if(d.nkback!==undefined){S.nks=S.nks==='kasse'?'cart':'locked';screen();return}
+ if(d.nkcart!==undefined){S.nks='cart';screen();return}
+ if(d.kasse!==undefined){S.nks='kasse';screen();return}
+ if(S.p===5&&d.checkout!==undefined){S.nks='cart';screen();return}
  if(d.checkout!==undefined){toast('Skizze: Hier ginge es wie heute über Rebuy in den Warenkorb.');overlay();return}
  if(d.use!==undefined){S.b={};caseItems().forEach(([h,q])=>S.b[h]=q);S.p4='builder';S.cat=0;const n=cnt();toastT='';setTop();notes();screen();toast(`${n} ${n===1?'Drink':'Drinks'} aus deinem Warenkorb übernommen${rate(MV())?' · '+rate(MV())+' % Rabatt aktiv':''}`);overlay();return}
  if(d.again!==undefined){S.p4='cart';S.b={};toastT='';setTop();notes();screen();return}
@@ -846,7 +953,7 @@ window.addEventListener('popstate',()=>{if(S.sheet)closeSheet(true)});
 window.addEventListener('resize',()=>document.documentElement.style.setProperty('--topH',$('.top').offsetHeight+'px'));
 
 fetch('data.json').then(r=>r.json()).then(j=>{D=j;j.forEach(x=>BY[x.h]=x);
- const m=(location.hash||'').match(/paket-([1-4])(-max)?/);if(m&&m[2])S.ds='krass';go(m?+m[1]:2,'nach')}).catch(e=>{console.error(e);$('#vp').innerHTML='<p class="err">Produktdaten konnten nicht geladen werden. Bitte Seite neu laden.</p>'});
+ const m=(location.hash||'').match(/paket-([1-5])/);go(m?+m[1]:2,'nach');try{if(!sessionStorage.getItem('r2')){sessionStorage.setItem('r2','1');whatsNew()}}catch(e){whatsNew()}}).catch(e=>{console.error(e);$('#vp').innerHTML='<p class="err">Produktdaten konnten nicht geladen werden. Bitte Seite neu laden.</p>'});
 }
 
 document.addEventListener('scroll',e=>{const k=e.target;if(k&&k.classList&&k.classList.contains('kchips')&&k.parentNode.classList.contains('kstick'))k.parentNode.classList.toggle('end',k.scrollLeft+k.clientWidth>=k.scrollWidth-4)},true);
